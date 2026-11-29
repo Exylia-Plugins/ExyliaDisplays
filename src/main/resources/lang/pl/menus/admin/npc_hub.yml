@@ -1,0 +1,293 @@
+# NIE EDYTUJ — GENEROWANE PONOWNIE PRZY KAŻDYM STARCIE.
+#
+# Jeden NPC: jego stan i karta dla każdej jego części.
+
+title: "{primary}&lNPC {letters_black}» {highlight}%npc_name%"
+size: 36
+type: SIMPLE
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: "%npc_icon%"
+    name: "<gradient:{primary}:{secondary_light}>%npc_name%</gradient>"
+    lore:
+      - "{letters_black}Status NPC"
+      - ""
+      - "{primary}✦ Informacje"
+      - "  {letters_black}· {info}{icon:sign} {letters}Etykieta{letters_black}: %npc_preview%"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stan{letters_black}: %status%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Widziany przez{letters_black}: {info}%npc_viewers% {letters}graczy"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}pokaż lub ukryj"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}zmień nazwę"
+    actions:
+      - "left: exyliadisplays:npc_toggle"
+      - "right: exyliadisplays:npc_rename"
+
+  appearance:
+    slot: 11
+    material: ARMOR_STAND
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Wygląd</gradient>"
+    lore:
+      - "{letters_black}Ustawienie NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Jego skórka, poza, rozmiar i obrys."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:tag} {letters}Skórka{letters_black}: %skin%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Poza{letters_black}: {info}%pose%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Skala{letters_black}: {info}%scale%"
+      - "  {letters_black}· {info}{icon:glint} {letters}Poświata{letters_black}: %glow%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}skórka"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}poza, rozmiar, obrys i siedzenie"
+    actions:
+      - "left: exyliadisplays:npc_appearance"
+      - "right: exyliadisplays:npc_appearance_body"
+
+  equipment:
+    slot: 12
+    material: DIAMOND_CHESTPLATE
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Wyposażenie</gradient>"
+    lore:
+      - "{letters_black}Ustawienie NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Co nosi i trzyma, na podstawie"
+      - " {letters}przedmiotu w {highlight}twojej dłoni{letters}."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:armor} {letters}Nosi{letters_black}: %equipment%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby otworzyć"
+    actions:
+      - "exyliadisplays:npc_open_equipment"
+
+  label:
+    slot: 14
+    material: NAME_TAG
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Etykieta</gradient>"
+    lore:
+      - "{letters_black}Ustawienie NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Linie nad jego głową, z"
+      - " {letters}każdym {highlight}tagiem hologramu{letters}, lub cały"
+      - " {letters}hologram, który za nim podąża."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:sign} {letters}Etykieta{letters_black}: %label%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Odstęp{letters_black}: {info}%npc_height% {letters}bloków"
+      - "  {letters_black}· {info}{icon:book} {letters}Hologram{letters_black}: %link%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}edytuj etykietę"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}połącz hologram"
+    actions:
+      - "left: exyliadisplays:npc_label"
+      - "right: exyliadisplays:npc_link"
+
+  animations:
+    slot: 15
+    material: FEATHER
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Animacje</gradient>"
+    lore:
+      - "{letters_black}Ustawienie NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Gesty, które odtwarza: {highlight}machanie{letters}, {highlight}kiwanie{letters},"
+      - " {highlight}ukłon{letters}... lub występ"
+      - " {highlight}całym ciałem{letters}, po kliknięciu,"
+      - " {letters}samoistnie albo na powitanie"
+      - " {letters}gracza, który podchodzi."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}LPM{letters_black}: %anim_left%"
+      - "  {letters_black}· {info}{icon:right_click} {letters}PPM{letters_black}: %anim_right%"
+      - "  {letters_black}· {info}{icon:note} {letters}Samoistnie{letters_black}: %anim_idle% {letters_black}· {info}%anim_idle_every%"
+      - "  {letters_black}· {info}{icon:note} {letters}Powitanie{letters_black}: %anim_greet% {letters_black}· {info}%anim_greet_range% {letters}bloków"
+      - "  {letters_black}· {info}{icon:check} {letters}Siedzenie{letters_black}: %sitting%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Występy w zasięgu{letters_black}: {info}%anim_perform_range% {letters}bloków"
+      - "  {letters_black}· {info}{icon:note} {letters}Zapętlony bezruch{letters_black}: %anim_idle_continuous%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Grupa{letters_black}: %group%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stan{letters_black}: %npc_motion%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}co odtwarza kliknięcie"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}bezruch, powitanie i grupa"
+      - "{primary}{icon:click} Shift + LPM {letters_black}· {letters}wybierz występ"
+      - "{primary}{icon:right_click} Shift + PPM {letters_black}· {letters}wstrzymaj lub wznów"
+    actions:
+      - "left: exyliadisplays:npc_animations"
+      - "right: exyliadisplays:npc_animations_auto"
+      - "shift_left: exyliadisplays:npc_open_performances"
+      - "shift_right: exyliadisplays:npc_pause_toggle"
+
+  interactions:
+    slot: 21
+    material: LEVER
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Interakcje</gradient>"
+    lore:
+      - "{letters_black}Ustawienie NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Co robi kliknięcie: wysyła na"
+      - " {letters}serwer, uruchamia komendy,"
+      - " {highlight}mówi {letters}w dymku, macha,"
+      - " {letters}z osobnym {highlight}LPM {letters}i {highlight}PPM{letters}."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Po kliknięciu{letters_black}: %actions%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Używany przez{letters_black}: %use_permission%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Czas odnowienia{letters_black}: {info}%cooldown%s"
+      - "  {letters_black}· {info}{icon:check} {letters}Obraca się do klikającego{letters_black}: %face_clicker%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}co robi kliknięcie"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}kto może go używać i jak często"
+    actions:
+      - "left: exyliadisplays:npc_interactions"
+      - "right: exyliadisplays:npc_interactions_rules"
+
+  visibility:
+    slot: 22
+    material: ENDER_EYE
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Widoczność</gradient>"
+    lore:
+      - "{letters_black}Ustawienie NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Gdzie obraca głowę, kto"
+      - " {letters}go widzi i z jak daleka."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:eye} {letters}Patrzy{letters_black}: {info}%look%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Zasięg obrotu{letters_black}: {info}%look_range% {letters}bloków"
+      - "  {letters_black}· {info}{icon:key} {letters}Widziany przez{letters_black}: %permission%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Odległość{letters_black}: {info}%view_distance% {letters}bloków"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby edytować"
+    actions:
+      - "exyliadisplays:npc_visibility"
+
+  location:
+    slot: 23
+    material: COMPASS
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Lokalizacja</gradient>"
+    lore:
+      - "{letters_black}Ustawienie NPC"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:map} {letters}Świat{letters_black}: {info}%world%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Pozycja{letters_black}: {info}%xyz%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Kierunek{letters_black}: {info}%yaw%° {letters_black}· {info}%pitch%°"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}dokładna pozycja i obrót"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}przenieś go · podejdź tam, kliknij z przykucem"
+      - "{primary}{icon:click} Shift + LPM {letters_black}· {letters}wyśrodkuj na jego bloku"
+      - "{primary}{icon:right_click} Shift + PPM {letters_black}· {letters}obróć twarzą do mnie"
+    actions:
+      - "left: exyliadisplays:npc_location"
+      - "right: exyliadisplays:npc_move_here"
+      - "shift_left: exyliadisplays:npc_centre"
+      - "shift_right: exyliadisplays:npc_face_me"
+
+  teleport:
+    slot: 27
+    material: ENDER_PEARL
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Teleportuj</gradient>"
+    lore:
+      - "{letters_black}Akcja NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Idź do niego, twarzą do niego."
+      - ""
+      - "{primary}{icon:click} Kliknij, aby się teleportować"
+    actions:
+      - "exyliadisplays:npc_teleport"
+
+  clone:
+    slot: 28
+    material: PAPER
+    name: "{letters}NPC {letters_black}▸ <gradient:{success}:{success_light}>Duplikuj</gradient>"
+    lore:
+      - "{letters_black}Akcja NPC"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Kopia pod nową nazwą,"
+      - " {letters}w tym samym miejscu."
+      - ""
+      - "{success}{icon:click} Kliknij, aby zduplikować"
+    actions:
+      - "exyliadisplays:npc_clone"
+
+  adjust:
+    slot: 29
+    material: SPYGLASS
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Precyzyjna korekta</gradient>"
+    lore:
+      - "{letters_black}Akcja NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Przesuwaj, obracaj i skaluj go"
+      - " {highlight}kółkiem myszy {letters}patrząc na niego."
+      - ""
+      - "{primary}✦ Sterowanie"
+      - "  {letters_black}· {letters}Przewijanie{letters_black}: {info}zmiana wartości"
+      - "  {letters_black}· {letters}Przykucnięcie + przewijanie{letters_black}: {info}wielkość kroku"
+      - "  {letters_black}· {letters}F{letters_black}: {info}następna oś"
+      - "  {letters_black}· {letters}Przykucnięcie + klik{letters_black}: {info}przyciągnij"
+      - "  {letters_black}· {letters}Klik{letters_black}: {info}zapisz"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby rozpocząć"
+    actions:
+      - "exyliadisplays:npc_adjust"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>NPC</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliadisplays:npc_open_list"
+
+  undo:
+    slot: 33
+    material: CLOCK
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Cofnij</gradient>"
+    lore:
+      - "{letters_black}Akcja NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Cofa ostatnią zmianę, wykonaną"
+      - " {letters}tutaj, komendą lub w pliku."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Zmiany do cofnięcia{letters_black}: {info}%npc_undo%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby cofnąć"
+    actions:
+      - "exyliadisplays:npc_undo"
+
+  delete:
+    slot: 35
+    material: BARRIER
+    name: "{letters}NPC {letters_black}▸ <gradient:{error}:{error_light}>Usuń</gradient>"
+    lore:
+      - "{letters_black}Strefa zagrożenia"
+      - ""
+      - "{error}✎ Informacje"
+      - " {letters}Usuwa go na stałe."
+      - ""
+      - "{error}{icon:click} Kliknij, aby usunąć"
+      - "{letters_black}Poprosimy o potwierdzenie."
+    actions:
+      - "exyliadisplays:npc_delete"

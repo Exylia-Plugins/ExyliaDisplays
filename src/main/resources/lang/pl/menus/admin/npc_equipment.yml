@@ -1,0 +1,134 @@
+# NIE EDYTUJ — GENEROWANE PONOWNIE PRZY KAŻDYM STARCIE.
+#
+# Co dany NPC ma na sobie i w rękach: jedna karta na slot, wypełniana przedmiotem z twojej ręki.
+
+title: "{primary}&lWYPOSAŻENIE {letters_black}» {highlight}%npc_name%"
+size: 27
+type: SIMPLE
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: "%npc_icon%"
+    name: "<gradient:{primary}:{secondary_light}>%npc_name%</gradient>"
+    lore:
+      - "{letters_black}Wyposażenie NPC"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Trzymaj przedmiot i kliknij slot, aby"
+      - " {letters}go założyć. Przedmioty zaklęte,"
+      - " {letters}farbowane i własne zachowają wygląd."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:armor} {letters}Nosi{letters_black}: %equipment%"
+
+  head:
+    slot: 10
+    material: "%npc_eq_head%"
+    name: "{letters}Wyposażenie {letters_black}▸ <gradient:{primary}:{secondary_light}>Głowa</gradient>"
+    lore:
+      - "{letters_black}Slot wyposażenia"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:armor} {letters}Slot{letters_black}: %npc_eq_head_state%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}załóż przedmiot z ręki"
+      - "{error}{icon:right_click} PPM {letters_black}· {letters}opróżnij slot"
+    actions:
+      - "left: exyliadisplays:npc_equip head"
+      - "right: exyliadisplays:npc_unequip head"
+
+  chest:
+    slot: 11
+    material: "%npc_eq_chest%"
+    name: "{letters}Wyposażenie {letters_black}▸ <gradient:{primary}:{secondary_light}>Klatka piersiowa</gradient>"
+    lore:
+      - "{letters_black}Slot wyposażenia"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:armor} {letters}Slot{letters_black}: %npc_eq_chest_state%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}załóż przedmiot z ręki"
+      - "{error}{icon:right_click} PPM {letters_black}· {letters}opróżnij slot"
+    actions:
+      - "left: exyliadisplays:npc_equip chest"
+      - "right: exyliadisplays:npc_unequip chest"
+
+  legs:
+    slot: 12
+    material: "%npc_eq_legs%"
+    name: "{letters}Wyposażenie {letters_black}▸ <gradient:{primary}:{secondary_light}>Nogi</gradient>"
+    lore:
+      - "{letters_black}Slot wyposażenia"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:armor} {letters}Slot{letters_black}: %npc_eq_legs_state%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}załóż przedmiot z ręki"
+      - "{error}{icon:right_click} PPM {letters_black}· {letters}opróżnij slot"
+    actions:
+      - "left: exyliadisplays:npc_equip legs"
+      - "right: exyliadisplays:npc_unequip legs"
+
+  feet:
+    slot: 14
+    material: "%npc_eq_feet%"
+    name: "{letters}Wyposażenie {letters_black}▸ <gradient:{primary}:{secondary_light}>Stopy</gradient>"
+    lore:
+      - "{letters_black}Slot wyposażenia"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:armor} {letters}Slot{letters_black}: %npc_eq_feet_state%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}załóż przedmiot z ręki"
+      - "{error}{icon:right_click} PPM {letters_black}· {letters}opróżnij slot"
+    actions:
+      - "left: exyliadisplays:npc_equip feet"
+      - "right: exyliadisplays:npc_unequip feet"
+
+  hand:
+    slot: 15
+    material: "%npc_eq_hand%"
+    name: "{letters}Wyposażenie {letters_black}▸ <gradient:{primary}:{secondary_light}>Główna ręka</gradient>"
+    lore:
+      - "{letters_black}Slot wyposażenia"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:armor} {letters}Slot{letters_black}: %npc_eq_hand_state%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}załóż przedmiot z ręki"
+      - "{error}{icon:right_click} PPM {letters_black}· {letters}opróżnij slot"
+    actions:
+      - "left: exyliadisplays:npc_equip hand"
+      - "right: exyliadisplays:npc_unequip hand"
+
+  off-hand:
+    slot: 16
+    material: "%npc_eq_off_hand%"
+    name: "{letters}Wyposażenie {letters_black}▸ <gradient:{primary}:{secondary_light}>Druga ręka</gradient>"
+    lore:
+      - "{letters_black}Slot wyposażenia"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:armor} {letters}Slot{letters_black}: %npc_eq_off_hand_state%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}załóż przedmiot z ręki"
+      - "{error}{icon:right_click} PPM {letters_black}· {letters}opróżnij slot"
+    actions:
+      - "left: exyliadisplays:npc_equip off_hand"
+      - "right: exyliadisplays:npc_unequip off_hand"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>NPC</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliadisplays:npc_open_hub"

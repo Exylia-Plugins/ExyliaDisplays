@@ -1,0 +1,192 @@
+# NIE EDYTUJ — GENEROWANE PONOWNIE PRZY KAŻDYM STARCIE.
+#
+# Linie jednego hologramu, od góry.
+
+title: "{primary}&lLINIE {letters_black}» {highlight}%holo_name% {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Brak kolejnych linii"
+    lore:
+      - "{letters_black}Dodaj poniżej tekst, przedmiot, blok lub głowę."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Pierwsza strona"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Ostatnia strona →"
+
+pagination:
+  slots: '0-35'
+
+  item_template:
+    material: "%line_icon%"
+    name: "{letters}Linia {letters_black}▸ <gradient:{primary}:{secondary_light}>#%line_number%</gradient>"
+    lore:
+      - "{letters_black}Linia hologramu"
+      - ""
+      - "{primary}✎ Treść"
+      - " {letters}%line_text%"
+      - ""
+      - "{primary}✦ Tagi"
+      - " {info}%line_tags%%line_style%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}edytuj tekst"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}styl, ruch, widoczność"
+      - "{primary}{icon:click} Shift + LPM {letters_black}· {letters}przesuń w górę"
+      - "{primary}{icon:right_click} Shift + PPM {letters_black}· {letters}przesuń w dół"
+      - "{primary}{icon:click} F {letters_black}· {letters}duplikuj"
+      - "{error}{icon:click} Q {letters_black}· {letters}usuń"
+      - "{letters_black}Poprosimy o potwierdzenie."
+    actions:
+      - "left: exyliadisplays:holo_line_text"
+      - "right: exyliadisplays:holo_line_style"
+      - "shift_left: exyliadisplays:holo_line_up"
+      - "shift_right: exyliadisplays:holo_line_down"
+      - "swap: exyliadisplays:holo_line_duplicate"
+      - "drop: exyliadisplays:holo_line_delete"
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0='
+      name: "{letters}Strona {letters_black}▸ <gradient:{error}:{error_light}>← Poprzednia</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'previous_page'
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0='
+      name: "{letters}Strona {letters_black}▸ <gradient:{success}:{success_light}>Następna →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'next_page'
+
+items:
+  add-text:
+    slot: 45
+    material: OAK_SIGN
+    name: "{letters}Linie {letters_black}▸ <gradient:{success}:{success_light}>Dodaj tekst</gradient>"
+    lore:
+      - "{letters_black}Nowa linia"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Nowa linia na dole."
+      - ""
+      - "{success}{icon:click} Kliknij, aby ją napisać"
+    actions:
+      - "exyliadisplays:holo_add_line"
+
+  add-item:
+    slot: 46
+    material: ITEM_FRAME
+    name: "{letters}Linie {letters_black}▸ <gradient:{success}:{success_light}>Dodaj przedmiot</gradient>"
+    lore:
+      - "{letters_black}Nowa linia"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Unoszący się przedmiot, zwrócony do gracza."
+      - ""
+      - "{success}{icon:click} Kliknij, aby go wybrać"
+    actions:
+      - "exyliadisplays:holo_add_item"
+
+  add-block:
+    slot: 47
+    material: GRASS_BLOCK
+    name: "{letters}Linie {letters_black}▸ <gradient:{success}:{success_light}>Dodaj blok</gradient>"
+    lore:
+      - "{letters_black}Nowa linia"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Unoszący się blok; ustaw mu {highlight}spin"
+      - " {letters}w stylu, aby się obracał."
+      - ""
+      - "{success}{icon:click} Kliknij, aby go wybrać"
+    actions:
+      - "exyliadisplays:holo_add_block"
+
+  add-head:
+    slot: 51
+    material: PLAYER_HEAD
+    name: "{letters}Linie {letters_black}▸ <gradient:{success}:{success_light}>Dodaj głowę</gradient>"
+    lore:
+      - "{letters_black}Nowa linia"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Głowa gracza, według nazwy, UUID,"
+      - " {letters}tekstury lub URL skina. Zrób ją"
+      - " {letters}małą lub dużą za pomocą {highlight}size{letters}."
+      - ""
+      - "{success}{icon:click} Kliknij, aby ją wybrać"
+    actions:
+      - "exyliadisplays:holo_add_head"
+
+  pages:
+    slot: 52
+    material: BOOK
+    name: "{letters}Linie {letters_black}▸ <gradient:{primary}:{secondary_light}>Strona</gradient> {letters_black}[{info}%holo_page%{letters_black}/{info}%holo_pages%{letters_black}]"
+    lore:
+      - "{letters_black}Strony hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Każdy gracz widzi jedną"
+      - " {letters}stronę naraz; kliknięcie {highlight}[PAGE]"
+      - " {highlight}next {letters}ją obraca."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:paper} {letters}Edytowana{letters_black}: {info}strona %holo_page%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Zmienia się co{letters_black}: {info}%holo_page_interval% ticków"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}następna strona"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}poprzednia strona"
+      - "{primary}{icon:click} Shift + LPM {letters_black}· {letters}dodaj stronę"
+      - "{primary}{icon:right_click} Shift + PPM {letters_black}· {letters}akcje kliknięcia tej strony"
+      - "{error}{icon:click} Q {letters_black}· {letters}usuń tę stronę"
+      - "{letters_black}Poprosimy o potwierdzenie."
+    actions:
+      - "left: exyliadisplays:holo_page_next"
+      - "right: exyliadisplays:holo_page_previous"
+      - "shift_left: exyliadisplays:holo_page_add"
+      - "shift_right: exyliadisplays:holo_page_click"
+      - "drop: exyliadisplays:holo_page_delete"
+
+  back:
+    slot: 49
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>Hologram</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliadisplays:holo_open_hub"
+
+  all-lines:
+    slot: 53
+    material: WRITABLE_BOOK
+    name: "{letters}Linie {letters_black}▸ <gradient:{primary}:{secondary_light}>Edytuj wszystko naraz</gradient>"
+    lore:
+      - "{letters_black}Akcja hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Wszystkie linie w jednym polu, po jednej"
+      - " {letters}w wierszu: najszybszy sposób na napisanie"
+      - " {letters}całego hologramu, razem z tagami."
+      - ""
+      - "{primary}{icon:click} Kliknij, aby otworzyć"
+    actions:
+      - "exyliadisplays:holo_all_lines"

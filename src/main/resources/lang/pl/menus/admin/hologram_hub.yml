@@ -1,0 +1,325 @@
+# NIE EDYTUJ — GENEROWANE PONOWNIE PRZY KAŻDYM STARCIE.
+#
+# Jeden hologram: jego stan i karta dla każdej jego części.
+
+title: "{primary}&lHOLOGRAM {letters_black}» {highlight}%holo_name%"
+size: 36
+type: SIMPLE
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: "%holo_toggle_icon%"
+    name: "<gradient:{primary}:{secondary_light}>%holo_name%</gradient>"
+    lore:
+      - "{letters_black}Status hologramu"
+      - ""
+      - "{primary}✦ Informacje"
+      - "  {letters_black}· {info}{icon:sign} {letters}Treść{letters_black}: %holo_preview%"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stan{letters_black}: %status%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Widoczny teraz dla{letters_black}: {info}%holo_viewers% {letters}graczy"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}pokaż lub ukryj"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}zmień nazwę"
+    actions:
+      - "left: exyliadisplays:holo_toggle"
+      - "right: exyliadisplays:holo_rename"
+
+  lines:
+    slot: 11
+    material: WRITABLE_BOOK
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Linie</gradient>"
+    lore:
+      - "{letters_black}Ustawienie hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Tekst, przedmioty i bloki, każdy z"
+      - " {highlight}rozmiarem{letters}, {highlight}ruchem {letters}i {highlight}widocznością{letters}."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Linie{letters_black}: {info}%lines%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby edytować"
+    actions:
+      - "exyliadisplays:holo_open_lines"
+
+  appearance:
+    slot: 12
+    material: GLOW_INK_SAC
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Wygląd</gradient>"
+    lore:
+      - "{letters_black}Ustawienie hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Jak wyświetlany jest cały hologram."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:compass} {letters}Zwrot{letters_black}: {info}%holo_billboard%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Skala{letters_black}: {info}%holo_scale%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Odstępy{letters_black}: {info}%holo_spacing%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Cień{letters_black}: %holo_shadow%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}kształt i rozmiar"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}kolor i światło"
+    actions:
+      - "left: exyliadisplays:holo_appearance"
+      - "right: exyliadisplays:holo_appearance_light"
+
+  distance:
+    slot: 14
+    material: TARGET
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Rozmiar od odległości</gradient>"
+    lore:
+      - "{letters_black}Ustawienie hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Rośnie wraz z odległością"
+      - " {letters}każdego widza, by pozostał"
+      - " {highlight}czytelny {letters}z daleka."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Rośnie{letters_black}: %holo_distance%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby edytować"
+    actions:
+      - "exyliadisplays:holo_distance_scale"
+
+  visibility:
+    slot: 15
+    material: ENDER_EYE
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Widoczność</gradient>"
+    lore:
+      - "{letters_black}Ustawienie hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Kto go widzi, z jakiej odległości"
+      - " {letters}i jak często się odświeża."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:key} {letters}Widoczny dla{letters_black}: %permission%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Odległość{letters_black}: {info}%view_distance%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Na gracza{letters_black}: %per_player%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Odświeżanie{letters_black}: {info}%holo_interval% {letters}ticków"
+      - "  {letters_black}· {info}{icon:eye} {letters}Gracze{letters_black}: %visibility%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}edytuj"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}wszyscy lub tylko wybrani gracze"
+    actions:
+      - "left: exyliadisplays:holo_visibility"
+      - "right: exyliadisplays:holo_visibility_mode"
+
+  click:
+    slot: 20
+    material: LEVER
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Akcje kliknięcia</gradient>"
+    lore:
+      - "{letters_black}Ustawienie hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Co robi kliknięcie, jak wygląda {highlight}panel"
+      - " {highlight}przycisków {letters}i {highlight}przyciski"
+      - " {letters}pojedynczych linii uruchamiane przez {highlight}<button:name>{letters}."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Po kliknięciu{letters_black}: %click%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Wygląd{letters_black}: %holo_click_style%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Przyciski{letters_black}: %holo_buttons%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Powiększa się do{letters_black}: {info}%holo_hover%x"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}akcje"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}wygląd i dźwięk"
+      - "{primary}{icon:click} Shift + klik {letters_black}· {letters}przyciski"
+    actions:
+      - "left: exyliadisplays:holo_click"
+      - "right: exyliadisplays:holo_click_look"
+      - "shift_left: exyliadisplays:holo_buttons"
+      - "shift_right: exyliadisplays:holo_buttons"
+
+  location:
+    slot: 21
+    material: COMPASS
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Lokalizacja</gradient>"
+    lore:
+      - "{letters_black}Ustawienie hologramu"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:map} {letters}Świat{letters_black}: {info}%world%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Pozycja{letters_black}: {info}%xyz%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Zwrot{letters_black}: {info}%facing%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}dokładna pozycja i obrót"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}przesuń · podejdź tam, kliknij z kucnięciem"
+      - "{primary}{icon:click} Shift + LPM {letters_black}· {letters}wyśrodkuj na jego bloku"
+      - "{primary}{icon:right_click} Shift + PPM {letters_black}· {letters}obróć w moją stronę"
+    actions:
+      - "left: exyliadisplays:holo_location"
+      - "right: exyliadisplays:holo_move_here"
+      - "shift_left: exyliadisplays:holo_centre"
+      - "shift_right: exyliadisplays:holo_face"
+
+  attach:
+    slot: 23
+    material: LEAD
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Przypięty do</gradient>"
+    lore:
+      - "{letters_black}Ustawienie hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Jedzie na {highlight}graczu {letters}lub {highlight}mobie{letters}, poruszając"
+      - " {letters}się razem z nim, gdziekolwiek idzie."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:tag} {letters}Jedzie na{letters_black}: %attached%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Wysokość{letters_black}: {info}%attach_offset%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}wybierz, na czym jedzie"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}wróć do jego lokalizacji"
+    actions:
+      - "left: exyliadisplays:holo_attach"
+      - "right: exyliadisplays:holo_detach"
+
+  leaderboard:
+    slot: 24
+    material: GOLDEN_HELMET
+    glow: "%holo_board_glow%"
+    name: "{letters}Hologram {letters_black}▸ <gradient:{highlight}:{warning_light}>Ranking</gradient>"
+    lore:
+      - "{letters_black}Ustawienie hologramu"
+      - ""
+      - "{highlight}✎ Informacje"
+      - " {letters}Zmienia go w {highlight}listę topek {letters}z"
+      - " {letters}własnymi wartościami: zabójstwa,"
+      - " {letters}czas gry, pieniądze i więcej."
+      - ""
+      - "{highlight}✦ Status"
+      - "  {letters_black}· {highlight}{icon:star} {letters}Rangi{letters_black}: %holo_board%"
+      - "  {letters_black}· {highlight}{icon:book} {letters}Miejsca{letters_black}: {highlight}%holo_board_rows%"
+      - ""
+      - "{highlight}{icon:click} LPM {letters_black}· {letters}statystyki, okresy i wiersze"
+      - "{letters_black}Każda statystyka i okres to strona."
+      - "{highlight}{icon:right_click} PPM {letters_black}· {letters}włącz lub wyłącz"
+      - "{letters_black}Jego własne linie zostaną zachowane na później."
+    actions:
+      - "left: exyliadisplays:holo_leaderboard"
+      - "right: exyliadisplays:holo_leaderboard_toggle"
+
+  teleport:
+    slot: 27
+    material: ENDER_PEARL
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Teleportuj</gradient>"
+    lore:
+      - "{letters_black}Akcja hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Przejdź do niego, patrząc na niego."
+      - ""
+      - "{primary}{icon:click} Kliknij, aby się teleportować"
+    actions:
+      - "exyliadisplays:holo_teleport"
+
+  clone:
+    slot: 28
+    material: PAPER
+    name: "{letters}Hologram {letters_black}▸ <gradient:{success}:{success_light}>Duplikuj</gradient>"
+    lore:
+      - "{letters_black}Akcja hologramu"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Kopia pod nową nazwą,"
+      - " {letters}w tym samym miejscu."
+      - ""
+      - "{success}{icon:click} Kliknij, aby zduplikować"
+    actions:
+      - "exyliadisplays:holo_clone"
+
+  adjust:
+    slot: 29
+    material: SPYGLASS
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Dokładna regulacja</gradient>"
+    lore:
+      - "{letters_black}Akcja hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Przesuwaj, obracaj i skaluj go"
+      - " {highlight}kółkiem myszy {letters}podczas patrzenia na niego."
+      - ""
+      - "{primary}✦ Sterowanie"
+      - "  {letters_black}· {letters}Przewijanie{letters_black}: {info}zmień wartość"
+      - "  {letters_black}· {letters}Kucnięcie + przewijanie{letters_black}: {info}wielkość kroku"
+      - "  {letters_black}· {letters}F{letters_black}: {info}następna oś"
+      - "  {letters_black}· {letters}Kucnięcie + klik{letters_black}: {info}przyciąganie"
+      - "  {letters_black}· {letters}Klik{letters_black}: {info}zapisz"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby rozpocząć"
+    actions:
+      - "exyliadisplays:holo_adjust"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>Hologramy</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliadisplays:holo_open_list"
+
+  templates:
+    slot: 32
+    material: PAINTING
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Szablony</gradient>"
+    lore:
+      - "{letters_black}Ustawienie hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Zachowaj ten wygląd do ponownego użycia"
+      - " {letters}lub ubierz go w zapisany szablon."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Zapisane szablony{letters_black}: {info}%holo_templates%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}zapisz ten wygląd"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}zastosuj szablon"
+    actions:
+      - "left: exyliadisplays:holo_template_save"
+      - "right: exyliadisplays:holo_template_apply"
+
+  undo:
+    slot: 33
+    material: CLOCK
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Cofnij</gradient>"
+    lore:
+      - "{letters_black}Akcja hologramu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Cofa ostatnią zmianę wykonaną"
+      - " {letters}tutaj, komendą lub w pliku."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Zmiany do cofnięcia{letters_black}: {info}%holo_undo%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby cofnąć"
+    actions:
+      - "exyliadisplays:holo_undo"
+
+  delete:
+    slot: 35
+    material: BARRIER
+    name: "{letters}Hologram {letters_black}▸ <gradient:{error}:{error_light}>Usuń</gradient>"
+    lore:
+      - "{letters_black}Strefa zagrożenia"
+      - ""
+      - "{error}✎ Informacje"
+      - " {letters}Usuwa go na stałe."
+      - ""
+      - "{error}{icon:click} Kliknij, aby usunąć"
+      - "{letters_black}Poprosimy o potwierdzenie."
+    actions:
+      - "exyliadisplays:holo_delete"

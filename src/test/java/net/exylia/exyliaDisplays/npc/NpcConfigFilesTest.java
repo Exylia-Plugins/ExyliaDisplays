@@ -180,7 +180,7 @@ class NpcConfigFilesTest {
                 .filter(line -> line.matches("^ {0,2}[a-z-]+:.*") && !line.startsWith("config-version"))
                 .map(line -> line.substring(0, line.indexOf(':')))
                 .toList();
-        for (String code : List.of("es", "fr", "pt", "ru", "tr")) {
+        for (String code : List.of("es", "fr", "pt", "ru", "tr", "pl")) {
             var stream = NpcConfigFilesTest.class.getClassLoader().getResourceAsStream("lang/" + code + "/messages/npcs.yml");
             assertTrue(stream != null, "no lang/" + code + "/messages/npcs.yml");
             String translated = new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
