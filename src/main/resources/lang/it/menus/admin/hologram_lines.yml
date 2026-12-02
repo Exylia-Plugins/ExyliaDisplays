@@ -1,0 +1,192 @@
+# NON MODIFICARE — RIGENERATO A OGNI AVVIO.
+#
+# Le righe di un ologramma, la prima in alto.
+
+title: "{primary}&lRIGHE {letters_black}» {highlight}%holo_name% {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Nessun'altra riga"
+    lore:
+      - "{letters_black}Aggiungi testo, un oggetto, un blocco o una testa qui sotto."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Prima pagina"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Ultima pagina →"
+
+pagination:
+  slots: '0-35'
+
+  item_template:
+    material: "%line_icon%"
+    name: "{letters}Riga {letters_black}▸ <gradient:{primary}:{secondary_light}>#%line_number%</gradient>"
+    lore:
+      - "{letters_black}Riga ologramma"
+      - ""
+      - "{primary}✎ Contenuto"
+      - " {letters}%line_text%"
+      - ""
+      - "{primary}✦ Tag"
+      - " {info}%line_tags%%line_style%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}modifica testo"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}stile, moto, visibilità"
+      - "{primary}{icon:click} Shift + clic sinistro {letters_black}· {letters}sposta su"
+      - "{primary}{icon:right_click} Shift + clic destro {letters_black}· {letters}sposta giù"
+      - "{primary}{icon:click} F {letters_black}· {letters}duplica"
+      - "{error}{icon:click} Q {letters_black}· {letters}rimuovi"
+      - "{letters_black}Ti verrà chiesta conferma."
+    actions:
+      - "left: exyliadisplays:holo_line_text"
+      - "right: exyliadisplays:holo_line_style"
+      - "shift_left: exyliadisplays:holo_line_up"
+      - "shift_right: exyliadisplays:holo_line_down"
+      - "swap: exyliadisplays:holo_line_duplicate"
+      - "drop: exyliadisplays:holo_line_delete"
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0='
+      name: "{letters}Pagina {letters_black}▸ <gradient:{error}:{error_light}>← Precedente</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'previous_page'
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0='
+      name: "{letters}Pagina {letters_black}▸ <gradient:{success}:{success_light}>Successiva →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'next_page'
+
+items:
+  add-text:
+    slot: 45
+    material: OAK_SIGN
+    name: "{letters}Righe {letters_black}▸ <gradient:{success}:{success_light}>Aggiungi testo</gradient>"
+    lore:
+      - "{letters_black}Nuova riga"
+      - ""
+      - "{success}✎ Informazioni"
+      - " {letters}Una nuova riga in fondo."
+      - ""
+      - "{success}{icon:click} Clicca per scriverla"
+    actions:
+      - "exyliadisplays:holo_add_line"
+
+  add-item:
+    slot: 46
+    material: ITEM_FRAME
+    name: "{letters}Righe {letters_black}▸ <gradient:{success}:{success_light}>Aggiungi oggetto</gradient>"
+    lore:
+      - "{letters_black}Nuova riga"
+      - ""
+      - "{success}✎ Informazioni"
+      - " {letters}Un oggetto fluttuante, rivolto al giocatore."
+      - ""
+      - "{success}{icon:click} Clicca per sceglierlo"
+    actions:
+      - "exyliadisplays:holo_add_item"
+
+  add-block:
+    slot: 47
+    material: GRASS_BLOCK
+    name: "{letters}Righe {letters_black}▸ <gradient:{success}:{success_light}>Aggiungi blocco</gradient>"
+    lore:
+      - "{letters_black}Nuova riga"
+      - ""
+      - "{success}✎ Informazioni"
+      - " {letters}Un blocco fluttuante; dagli {highlight}rotazione"
+      - " {letters}dal suo stile per farlo girare."
+      - ""
+      - "{success}{icon:click} Clicca per sceglierlo"
+    actions:
+      - "exyliadisplays:holo_add_block"
+
+  add-head:
+    slot: 51
+    material: PLAYER_HEAD
+    name: "{letters}Righe {letters_black}▸ <gradient:{success}:{success_light}>Aggiungi testa</gradient>"
+    lore:
+      - "{letters_black}Nuova riga"
+      - ""
+      - "{success}✎ Informazioni"
+      - " {letters}Una testa di giocatore, tramite nome,"
+      - " {letters}UUID, texture o URL della skin. Rendila"
+      - " {letters}piccola o grande con la sua {highlight}dimensione{letters}."
+      - ""
+      - "{success}{icon:click} Clicca per sceglierla"
+    actions:
+      - "exyliadisplays:holo_add_head"
+
+  pages:
+    slot: 52
+    material: BOOK
+    name: "{letters}Righe {letters_black}▸ <gradient:{primary}:{secondary_light}>Pagina</gradient> {letters_black}[{info}%holo_page%{letters_black}/{info}%holo_pages%{letters_black}]"
+    lore:
+      - "{letters_black}Pagine ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Ogni giocatore vede una"
+      - " {letters}pagina alla volta; un clic {highlight}[PAGE]"
+      - " {highlight}next {letters}la fa girare."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:paper} {letters}In modifica{letters_black}: {info}pagina %holo_page%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Cambia ogni{letters_black}: {info}%holo_page_interval% tick"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}pagina successiva"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}pagina precedente"
+      - "{primary}{icon:click} Shift + clic sinistro {letters_black}· {letters}aggiungi una pagina"
+      - "{primary}{icon:right_click} Shift + clic destro {letters_black}· {letters}azioni clic di questa pagina"
+      - "{error}{icon:click} Q {letters_black}· {letters}rimuovi questa pagina"
+      - "{letters_black}Ti verrà chiesta conferma."
+    actions:
+      - "left: exyliadisplays:holo_page_next"
+      - "right: exyliadisplays:holo_page_previous"
+      - "shift_left: exyliadisplays:holo_page_add"
+      - "shift_right: exyliadisplays:holo_page_click"
+      - "drop: exyliadisplays:holo_page_delete"
+
+  back:
+    slot: 49
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Ologramma</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliadisplays:holo_open_hub"
+
+  all-lines:
+    slot: 53
+    material: WRITABLE_BOOK
+    name: "{letters}Righe {letters_black}▸ <gradient:{primary}:{secondary_light}>Modifica tutto insieme</gradient>"
+    lore:
+      - "{letters_black}Azione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Tutte le righe in un riquadro, una per"
+      - " {letters}riga: il modo più rapido per scrivere un"
+      - " {letters}intero ologramma, tag inclusi."
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliadisplays:holo_all_lines"

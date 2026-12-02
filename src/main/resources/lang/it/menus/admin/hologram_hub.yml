@@ -1,0 +1,325 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Un ologramma: il suo stato e una card per ogni sua parte.
+
+title: "{primary}&lOLOGRAMMA {letters_black}» {highlight}%holo_name%"
+size: 36
+type: SIMPLE
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: "%holo_toggle_icon%"
+    name: "<gradient:{primary}:{secondary_light}>%holo_name%</gradient>"
+    lore:
+      - "{letters_black}Stato dell'ologramma"
+      - ""
+      - "{primary}✦ Informazioni"
+      - "  {letters_black}· {info}{icon:sign} {letters}Testo{letters_black}: %holo_preview%"
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stato{letters_black}: %status%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Visto ora da{letters_black}: {info}%holo_viewers% {letters}giocatori"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}mostra o nascondi"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}rinomina"
+    actions:
+      - "left: exyliadisplays:holo_toggle"
+      - "right: exyliadisplays:holo_rename"
+
+  lines:
+    slot: 11
+    material: WRITABLE_BOOK
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Righe</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Testo, oggetti e blocchi, ognuno con"
+      - " {highlight}dimensione{letters}, {highlight}movimento {letters}e {highlight}chi lo vede{letters}."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Righe{letters_black}: {info}%lines%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - "exyliadisplays:holo_open_lines"
+
+  appearance:
+    slot: 12
+    material: GLOW_INK_SAC
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Aspetto</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Come appare l'intero ologramma."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:compass} {letters}Orientamento{letters_black}: {info}%holo_billboard%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Scala{letters_black}: {info}%holo_scale%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Spaziatura{letters_black}: {info}%holo_spacing%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Ombra{letters_black}: %holo_shadow%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}forma e dimensione"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}colore e luce"
+    actions:
+      - "left: exyliadisplays:holo_appearance"
+      - "right: exyliadisplays:holo_appearance_light"
+
+  distance:
+    slot: 14
+    material: TARGET
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Dimensione per distanza</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cresce con la distanza di"
+      - " {letters}ogni spettatore, così resta"
+      - " {highlight}leggibile {letters}anche da lontano."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:iron} {letters}Cresce{letters_black}: %holo_distance%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - "exyliadisplays:holo_distance_scale"
+
+  visibility:
+    slot: 15
+    material: ENDER_EYE
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Visibilità</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Chi lo vede, da quanto lontano"
+      - " {letters}e ogni quanto si aggiorna."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:key} {letters}Visto da{letters_black}: %permission%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Distanza{letters_black}: {info}%view_distance%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Per giocatore{letters_black}: %per_player%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Aggiornamento{letters_black}: {info}%holo_interval% {letters}tick"
+      - "  {letters_black}· {info}{icon:eye} {letters}Giocatori{letters_black}: %visibility%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}modifica"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}tutti o solo giocatori scelti"
+    actions:
+      - "left: exyliadisplays:holo_visibility"
+      - "right: exyliadisplays:holo_visibility_mode"
+
+  click:
+    slot: 20
+    material: LEVER
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Azioni al clic</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cosa fa un clic, l'aspetto del {highlight}pannello"
+      - " {highlight}pulsanti {letters}e i {highlight}pulsanti"
+      - " {letters}che le singole righe eseguono con {highlight}<button:name>{letters}."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Al clic{letters_black}: %click%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Aspetto{letters_black}: %holo_click_style%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Pulsanti{letters_black}: %holo_buttons%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Ingrandimento{letters_black}: {info}%holo_hover%x"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}azioni"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}aspetto e suono"
+      - "{primary}{icon:click} Shift + clic {letters_black}· {letters}pulsanti"
+    actions:
+      - "left: exyliadisplays:holo_click"
+      - "right: exyliadisplays:holo_click_look"
+      - "shift_left: exyliadisplays:holo_buttons"
+      - "shift_right: exyliadisplays:holo_buttons"
+
+  location:
+    slot: 21
+    material: COMPASS
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Posizione</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologramma"
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:map} {letters}Mondo{letters_black}: {info}%world%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Posizione{letters_black}: {info}%xyz%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Orientamento{letters_black}: {info}%facing%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}posizione e rotazione esatte"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}spostalo · vai lì, clic da accovacciato"
+      - "{primary}{icon:click} Shift + clic sinistro {letters_black}· {letters}centra sul suo blocco"
+      - "{primary}{icon:right_click} Shift + clic destro {letters_black}· {letters}rivolgilo verso di me"
+    actions:
+      - "left: exyliadisplays:holo_location"
+      - "right: exyliadisplays:holo_move_here"
+      - "shift_left: exyliadisplays:holo_centre"
+      - "shift_right: exyliadisplays:holo_face"
+
+  attach:
+    slot: 23
+    material: LEAD
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Collegato a</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cavalca un {highlight}giocatore {letters}o un {highlight}mob{letters}, muovendosi"
+      - " {letters}con lui ovunque vada."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}Cavalca{letters_black}: %attached%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Altezza{letters_black}: {info}%attach_offset%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}scegli cosa cavalca"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}torna alla sua posizione"
+    actions:
+      - "left: exyliadisplays:holo_attach"
+      - "right: exyliadisplays:holo_detach"
+
+  leaderboard:
+    slot: 24
+    material: GOLDEN_HELMET
+    glow: "%holo_board_glow%"
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{highlight}:{warning_light}>Classifica</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologramma"
+      - ""
+      - "{highlight}✎ Informazioni"
+      - " {letters}Lo trasforma in una {highlight}classifica {letters}che"
+      - " {letters}tiene i propri valori: uccisioni,"
+      - " {letters}tempo di gioco, denaro e altro."
+      - ""
+      - "{highlight}✦ Stato"
+      - "  {letters_black}· {highlight}{icon:star} {letters}Gradi{letters_black}: %holo_board%"
+      - "  {letters_black}· {highlight}{icon:book} {letters}Posizioni{letters_black}: {highlight}%holo_board_rows%"
+      - ""
+      - "{highlight}{icon:click} Clic sinistro {letters_black}· {letters}statistiche, periodi e righe"
+      - "{letters_black}Ogni statistica e periodo è una pagina."
+      - "{highlight}{icon:right_click} Clic destro {letters_black}· {letters}attiva o disattiva"
+      - "{letters_black}Le sue righe restano salvate."
+    actions:
+      - "left: exyliadisplays:holo_leaderboard"
+      - "right: exyliadisplays:holo_leaderboard_toggle"
+
+  teleport:
+    slot: 27
+    material: ENDER_PEARL
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Teletrasporto</gradient>"
+    lore:
+      - "{letters_black}Azione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Vai da lui, rivolto verso di esso."
+      - ""
+      - "{primary}{icon:click} Clicca per teletrasportarti"
+    actions:
+      - "exyliadisplays:holo_teleport"
+
+  clone:
+    slot: 28
+    material: PAPER
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{success}:{success_light}>Duplica</gradient>"
+    lore:
+      - "{letters_black}Azione ologramma"
+      - ""
+      - "{success}✎ Informazioni"
+      - " {letters}Una copia con un nuovo nome,"
+      - " {letters}nello stesso punto."
+      - ""
+      - "{success}{icon:click} Clicca per duplicare"
+    actions:
+      - "exyliadisplays:holo_clone"
+
+  adjust:
+    slot: 29
+    material: SPYGLASS
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Regolazione fine</gradient>"
+    lore:
+      - "{letters_black}Azione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Sposta, ruota e ridimensiona con la"
+      - " {highlight}rotellina del mouse {letters}mentre lo guardi."
+      - ""
+      - "{primary}✦ Controlli"
+      - "  {letters_black}· {letters}Rotellina{letters_black}: {info}cambia il valore"
+      - "  {letters_black}· {letters}Accovacciati + rotellina{letters_black}: {info}passo"
+      - "  {letters_black}· {letters}F{letters_black}: {info}asse successivo"
+      - "  {letters_black}· {letters}Accovacciati + clic{letters_black}: {info}aggancia"
+      - "  {letters_black}· {letters}Clic{letters_black}: {info}salva"
+      - ""
+      - "{primary}{icon:click} Clicca per iniziare"
+    actions:
+      - "exyliadisplays:holo_adjust"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Ologrammi</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliadisplays:holo_open_list"
+
+  templates:
+    slot: 32
+    material: PAINTING
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Modelli</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Salva questo aspetto per riusarlo,"
+      - " {letters}o vestilo come uno salvato."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Modelli salvati{letters_black}: {info}%holo_templates%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}salva questo aspetto"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}applica un modello"
+    actions:
+      - "left: exyliadisplays:holo_template_save"
+      - "right: exyliadisplays:holo_template_apply"
+
+  undo:
+    slot: 33
+    material: CLOCK
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{primary}:{secondary_light}>Annulla</gradient>"
+    lore:
+      - "{letters_black}Azione ologramma"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Annulla l'ultima modifica, fatta"
+      - " {letters}qui, da comando o nel file."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:iron} {letters}Modifiche da annullare{letters_black}: {info}%holo_undo%"
+      - ""
+      - "{primary}{icon:click} Clicca per annullare"
+    actions:
+      - "exyliadisplays:holo_undo"
+
+  delete:
+    slot: 35
+    material: BARRIER
+    name: "{letters}Ologramma {letters_black}▸ <gradient:{error}:{error_light}>Elimina</gradient>"
+    lore:
+      - "{letters_black}Zona pericolosa"
+      - ""
+      - "{error}✎ Informazioni"
+      - " {letters}Lo rimuove per sempre."
+      - ""
+      - "{error}{icon:click} Clicca per eliminare"
+      - "{letters_black}Ti verrà chiesta conferma."
+    actions:
+      - "exyliadisplays:holo_delete"

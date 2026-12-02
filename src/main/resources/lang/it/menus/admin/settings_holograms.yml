@@ -1,0 +1,98 @@
+# NON MODIFICARE — RIGENERATO A OGNI AVVIO.
+#
+# Le impostazioni degli ologrammi che un admin regola. Tutto il resto è in config.yml.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Ologrammi"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: NAME_TAG
+    name: "<gradient:{primary}:{secondary_light}>Ologrammi</gradient>"
+    lore:
+      - "{letters_black}Impostazioni ologrammi"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Dove compaiono i nuovi ologrammi"
+      - " {letters}e da quanto si vedono."
+
+  holograms-spawn-height:
+    slot: 12
+    material: LADDER
+    name: "{letters}Ologrammi {letters_black}▸ <gradient:{primary}:{secondary_light}>Altezza di spawn</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologrammi"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Quanto sopra i tuoi piedi appare"
+      - " {letters}un nuovo ologramma, in blocchi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:map} {letters}Altezza{letters_black}: %holograms_holograms_spawn_height%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %holograms_holograms_spawn_height_default%"
+      - ""
+      - "%holograms_holograms_spawn_height_click%"
+    actions:
+      - "exyliadisplays:setting holograms holograms.spawn-height"
+
+  holograms-default-view-distance:
+    slot: 13
+    material: SPYGLASS
+    name: "{letters}Ologrammi {letters_black}▸ <gradient:{primary}:{secondary_light}>Distanza di vista</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologrammi"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Da quanto lontano si vede un"
+      - " {letters}nuovo ologramma, in blocchi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:compass} {letters}Distanza{letters_black}: %holograms_holograms_default_view_distance%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %holograms_holograms_default_view_distance_default%"
+      - ""
+      - "%holograms_holograms_default_view_distance_click%"
+    actions:
+      - "exyliadisplays:setting holograms holograms.default-view-distance"
+
+  holograms-near-radius:
+    slot: 14
+    material: COMPASS
+    name: "{letters}Ologrammi {letters_black}▸ <gradient:{primary}:{secondary_light}>Raggio di vicinanza</gradient>"
+    lore:
+      - "{letters_black}Impostazione ologrammi"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Il raggio che {highlight}/holoadmin near"
+      - " {letters}{letters}usa se non ne indichi uno."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:compass} {letters}Raggio{letters_black}: %holograms_holograms_near_radius%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %holograms_holograms_near_radius_default%"
+      - ""
+      - "%holograms_holograms_near_radius_click%"
+    actions:
+      - "exyliadisplays:setting holograms holograms.near-radius"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Impostazioni</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliadisplays:settings_hub"
