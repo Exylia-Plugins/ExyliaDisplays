@@ -30,6 +30,7 @@ softdepend:
   - FancyHolograms
   - Citizens
   - FancyNpcs
+  - ZNPCsPlus
   # The name this plugin had before it grew NPCs; its holograms.yml is copied over on first start.
   - ExyliaHolograms
 

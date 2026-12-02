@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * NPCs brought over from Citizens and FancyNpcs, read from their save files.
+ * NPCs brought over from Citizens, FancyNpcs and ZNPCsPlus, read from their save files.
  *
  * <p>Their files are read and never changed, so trying an import costs nothing. What comes across
  * is what those plugins share with this one: place and facing, whether it is shown, skin, the name
@@ -45,7 +45,8 @@ public final class NpcImport {
     /** Where to read from. */
     public enum Source {
         CITIZENS("Citizens"),
-        FANCYNPCS("FancyNpcs");
+        FANCYNPCS("FancyNpcs"),
+        ZNPCSPLUS("ZNPCsPlus");
 
         private final String folder;
 
@@ -81,6 +82,7 @@ public final class NpcImport {
         return switch (source) {
             case CITIZENS -> citizens(new File(folder, "saves.yml"));
             case FANCYNPCS -> fancy(new File(folder, "npcs.yml"));
+            case ZNPCSPLUS -> znpcs(new File(folder, "data"));
         };
     }
 
@@ -407,6 +409,166 @@ public final class NpcImport {
             // stops a second click while the actions run.
             default -> null;
         };
+    }
+
+    // ------------------------------------------------------------------
+    // ZNPCsPlus: data/<id>.yml (read from ZNPCsPlus 2.1.0's YamlSerializer, its default storage)
+    // ------------------------------------------------------------------
+
+    /**
+     * One file per NPC. Only the default YAML storage is read: an NPC kept in its SQLite or MySQL
+     * storage is brought over by switching it back to YAML there ({@code /znpcs storage migrate}).
+     * Its properties are strings; what has no counterpart here is left out: nameplate
+     * ({@code display_name}), hologram offset and refresh, item lines, entity-specific properties,
+     * and the other skin layers. Its equipment is a serialised item, which needs a running server.
+     * Click actions keep their order, delay and cooldown; a player chat action has no counterpart.
+     */
+    static Result znpcs(File folder) {
+        Map<String, StoredNpc> found = new LinkedHashMap<>();
+        int skipped = 0;
+        File[] files = folder.listFiles((dir, name) -> name.toLowerCase(Locale.ROOT).endsWith(".yml"));
+        if (files == null) return new Result(found, 0);
+        java.util.Arrays.sort(files);
+        for (File file : files) {
+            ConfigurationSection npc = YamlConfiguration.loadConfiguration(file);
+            ConfigurationSection at = npc.getConfigurationSection("location");
+            if (at == null || !npc.contains("world") || !"player".equalsIgnoreCase(npc.getString("type", "player"))) {
+                skipped++;
+                continue;
+            }
+            String id = npc.getString("id", file.getName().replaceFirst("(?i)\\.yml$", ""));
+            ConfigurationSection props = npc.getConfigurationSection("properties");
+            if (props == null) props = new YamlConfiguration();
+            List<String> lines = new ArrayList<>();
+            for (String line : npc.getStringList("hologram.lines")) {
+                if (!line.toLowerCase(Locale.ROOT).startsWith("item:")) lines.add(line.replace("{player}", "%player_name%"));
+            }
+            StoredNpc imported = new StoredNpc()
+                    .withLocation(new Place(npc.getString("world"), number(at.get("x"), 0), number(at.get("y"), 0),
+                            number(at.get("z"), 0), number(at.get("yaw"), 0), number(at.get("pitch"), 0)))
+                    .withEnabled(npc.getBoolean("enabled", true))
+                    .withSkin(znpcsSkin(props.getString("skin", "")))
+                    .withLabelLines(lines)
+                    .withPose(switch (props.getString("pose", "STANDING").toUpperCase(Locale.ROOT)) {
+                        case "CROUCHING" -> NpcPose.SNEAKING;
+                        case "SLEEPING" -> NpcPose.LYING;
+                        case "SWIMMING" -> NpcPose.CRAWLING;
+                        case "SPIN_ATTACK" -> NpcPose.SPINNING;
+                        // standing, and the poses it adds (sitting, fall flying...), which have no counterpart here.
+                        default -> NpcPose.STANDING;
+                    })
+                    .withScale(number(props.get("attribute_scale"), 1))
+                    .withLook(switch (props.getString("look", "FIXED").toUpperCase(Locale.ROOT)) {
+                        case "CLOSEST_PLAYER", "TRUE" -> new StoredNpc.Look(NpcLook.NEAREST, 8);
+                        case "PER_PLAYER" -> new StoredNpc.Look(NpcLook.EACH_VIEWER, 8);
+                        default -> new StoredNpc.Look(NpcLook.FIXED, 8);
+                    });
+            double distance = number(props.get("view_distance"), -1);
+            if (distance > 0) imported = imported.withViewDistance(distance);
+            String permission = props.getString("premission_required_perm", "");
+            if (props.getBoolean("permission_required", false) && !permission.isBlank()) imported = imported.withPermission(permission);
+            if (props.isString("glow")) {
+                NamedTextColor colour = NamedTextColor.NAMES.value(props.getString("glow").toLowerCase(Locale.ROOT));
+                imported = imported.withGlow((colour == null ? NamedTextColor.WHITE : colour).asHexString());
+            }
+            for (Map.Entry<String, String> slot : Map.of("hand", "hand", "offhand", "offhand", "helmet", "head",
+                    "chestplate", "chest", "leggings", "legs", "boots", "feet").entrySet()) {
+                EquipmentSlot equipment = StoredNpc.slot(slot.getValue());
+                String icon = props.isString(slot.getKey()) ? znpcsItem(props.getString(slot.getKey())) : null;
+                if (equipment != null && icon != null) imported = imported.equip(equipment, icon);
+            }
+            imported = znpcsActions(imported, npc.getStringList("actions"));
+            found.put(id, imported);
+        }
+        return new Result(found, skipped);
+    }
+
+    /** {@code mirror}, {@code fetching;<name>}, {@code fetching-uuid;<uuid>} or {@code prefetched;<name>;<value>;<signature>;}. */
+    static StoredNpc.Skin znpcsSkin(String written) {
+        String[] part = written.split(";");
+        switch (part[0].toLowerCase(Locale.ROOT)) {
+            case "mirror":
+                return StoredNpc.Skin.mirror();
+            case "fetching":
+                StoredNpc.Skin named = part.length > 1 ? StoredNpc.Skin.parse(part[1]) : null;
+                return named == null ? new StoredNpc.Skin() : named;
+            case "fetching-uuid":
+                try {
+                    String known = Bukkit.getOfflinePlayer(UUID.fromString(part[1])).getName();
+                    StoredNpc.Skin account = known == null ? null : StoredNpc.Skin.parse(known);
+                    return account == null ? new StoredNpc.Skin() : account;
+                } catch (RuntimeException | LinkageError unknown) {
+                    return new StoredNpc.Skin();
+                }
+            case "prefetched":
+                for (int i = 1; i + 2 < part.length; i += 3) {
+                    if (part[i].equals("textures")) return StoredNpc.Skin.texture(part[i + 1], part[i + 2]);
+                }
+                return new StoredNpc.Skin();
+            default:
+                return new StoredNpc.Skin();
+        }
+    }
+
+    /** A Bukkit-serialised item as it writes it; without a running server it cannot be read, so it is left out. */
+    private static String znpcsItem(String base64) {
+        try (var in = new org.bukkit.util.io.BukkitObjectInputStream(
+                new java.io.ByteArrayInputStream(Base64.getDecoder().decode(base64)))) {
+            ItemStack stack = (ItemStack) in.readObject();
+            return stack == null || stack.getType().isAir() ? null : net.exylia.lib.item.Source.of(stack).raw();
+        } catch (Exception | LinkageError noServer) {
+            return null;
+        }
+    }
+
+    /**
+     * {@code <class>;<base64 text>;<cooldown ms>;<ANY|LEFT|RIGHT_CLICK>;<delay ticks>}. Delays are
+     * counted from the click there, so they are sorted and the waits added up as for Citizens.
+     */
+    private static StoredNpc znpcsActions(StoredNpc npc, List<String> written) {
+        record Delayed(long delay, String line) {
+        }
+        List<Delayed> kept = new ArrayList<>();
+        long cooldown = 0;
+        for (String action : written) {
+            String[] part = action.split(";");
+            if (part.length < 3) continue;
+            String kind = part[0].substring(part[0].lastIndexOf('.') + 1);
+            String text;
+            try {
+                text = new String(Base64.getDecoder().decode(part[1]), StandardCharsets.UTF_8).replace("{player}", "%player_name%")
+                        .replace("{uuid}", "%player_uuid%").trim();
+            } catch (IllegalArgumentException unreadable) {
+                continue;
+            }
+            String line = switch (kind) {
+                case "MessageAction" -> "[MESSAGE] " + text;
+                case "ConsoleCommandAction" -> "console: " + text.replaceFirst("^/", "");
+                case "PlayerCommandAction" -> text.replaceFirst("^/", "");
+                case "SwitchServerAction" -> "[SERVER] " + text;
+                // PlayerChatAction makes the player say it in chat, which has no counterpart here.
+                default -> null;
+            };
+            if (line == null) continue;
+            String filter = switch (part.length > 3 ? part[3] : "ANY_CLICK") {
+                case "LEFT_CLICK" -> "left: ";
+                case "RIGHT_CLICK" -> "right: ";
+                default -> "";
+            };
+            kept.add(new Delayed(part.length > 4 ? (long) number(part[4], 0) : 0, filter + line));
+            cooldown = Math.max(cooldown, (long) number(part[2], 0));
+        }
+        kept.sort(Comparator.comparingLong(Delayed::delay));
+        List<String> lines = new ArrayList<>();
+        long waited = 0;
+        for (Delayed action : kept) {
+            if (action.delay() > waited) lines.add("[DELAY] " + (action.delay() - waited) + "t");
+            waited = Math.max(waited, action.delay());
+            lines.add(action.line());
+        }
+        StoredNpc.Interactions rules = npc.interactions();
+        return npc.withInteractions(new StoredNpc.Interactions(lines, rules.permission(), cooldown,
+                rules.denyMessage(), rules.cooldownMessage(), rules.faceClicker()));
     }
 
     // ------------------------------------------------------------------

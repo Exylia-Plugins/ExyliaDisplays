@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Citizens' and FancyNpcs' save files, read into NPCs.
+ * Citizens', FancyNpcs' and ZNPCsPlus' save files, read into NPCs.
  *
  * <p>The samples are written from what those plugins are known to save, not copied from a live
  * server: they pin down what this reader understands, not that it matches every version.
@@ -91,6 +91,70 @@ class NpcImportTest {
                 "Citizens turns 'say' into the NPC speaking");
         assertEquals(3000, guide.interactions().cooldown());
         assertEquals(StoredNpc.Skin.texture("dGV4", "c2ln"), result.npcs().get("Textured").skin());
+    }
+
+
+    @Test
+    @DisplayName("ZNPCsPlus: data/*.yml, prefetched skin, hologram, look, permission, delayed actions; non-players skipped")
+    void znpcs() throws IOException {
+        Path data = Files.createDirectory(folder.resolve("data"));
+        Files.writeString(data.resolve("guide.yml"), """
+                id: guide
+                enabled: true
+                world: lobby
+                location: {x: 1.5, y: 80.0, z: -2.5, yaw: 90.0, pitch: 5.0}
+                type: player
+                properties:
+                  skin: 'prefetched;textures;dGV4;c2ln;'
+                  look: CLOSEST_PLAYER
+                  pose: CROUCHING
+                  glow: GOLD
+                  view_distance: 40
+                  attribute_scale: 1.5
+                  permission_required: true
+                  premission_required_perm: shop.see
+                  hand: not-an-item
+                hologram:
+                  lines:
+                    - '&6Guide'
+                    - 'item:diamond'
+                    - 'Hi {player}'
+                actions:
+                  - 'lol.pyr.znpcsplus.interaction.message.MessageAction;SGkge3BsYXllcn0=;2000;RIGHT_CLICK;0'
+                  - 'lol.pyr.znpcsplus.interaction.consolecommand.ConsoleCommandAction;L2dpdmUge3BsYXllcn0gYXBwbGU=;0;ANY_CLICK;20'
+                  - 'lol.pyr.znpcsplus.interaction.switchserver.SwitchServerAction;c3Vydml2YWw=;0;LEFT_CLICK;20'
+                  - 'lol.pyr.znpcsplus.interaction.playerchat.PlayerChatAction;SGkge3BsYXllcn0=;0;ANY_CLICK;0'
+                """);
+        Files.writeString(data.resolve("cow.yml"), """
+                id: cow
+                world: lobby
+                location: {x: 0, y: 70, z: 0, yaw: 0, pitch: 0}
+                type: cow
+                """);
+        Files.writeString(data.resolve("me.yml"), """
+                id: me
+                world: lobby
+                location: {x: 0, y: 70, z: 0, yaw: 0, pitch: 0}
+                type: player
+                properties: {skin: mirror}
+                """);
+        NpcImport.Result result = NpcImport.znpcs(data.toFile());
+        assertEquals(1, result.skipped());
+        StoredNpc guide = result.npcs().get("guide");
+        assertEquals(new Place("lobby", 1.5, 80, -2.5, 90, 5), guide.location());
+        assertEquals(StoredNpc.Skin.texture("dGV4", "c2ln"), guide.skin());
+        assertEquals(List.of("&6Guide", "Hi %player_name%"), guide.label().lines(), "item lines are left out");
+        assertEquals(new StoredNpc.Look(NpcLook.NEAREST, 8), guide.look());
+        assertEquals(NpcPose.SNEAKING, guide.pose());
+        assertEquals("#ffaa00", guide.glow());
+        assertEquals(40, guide.viewDistance());
+        assertEquals(1.5, guide.scale());
+        assertEquals("shop.see", guide.permission());
+        assertTrue(guide.equipment().isEmpty(), "an item it cannot read is left out");
+        assertEquals(List.of("right: [MESSAGE] Hi %player_name%", "[DELAY] 20t", "console: give %player_name% apple",
+                "left: [SERVER] survival"), guide.interactions().actions(), "player chat has no counterpart");
+        assertEquals(2000, guide.interactions().cooldown());
+        assertEquals(StoredNpc.Skin.mirror(), result.npcs().get("me").skin());
     }
 
     @Test
@@ -321,5 +385,6 @@ class NpcImportTest {
     void missing() {
         assertTrue(NpcImport.citizens(folder.resolve("nope.yml").toFile()).npcs().isEmpty());
         assertTrue(NpcImport.fancy(folder.resolve("nope.yml").toFile()).npcs().isEmpty());
+        assertTrue(NpcImport.znpcs(folder.resolve("nope").toFile()).npcs().isEmpty());
     }
 }

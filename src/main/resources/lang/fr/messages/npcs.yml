@@ -48,7 +48,7 @@ help:
   - ' <click:run_command:''/npcadmin''>{warning}/npcadmin</click> {letters_black}» {letters}tous les PNJ, dans un menu'
   - ' <click:suggest_command:''/npcadmin create ''>{warning}/npcadmin create <nom> [skin]</click> {letters_black}» {letters}un nouveau ici'
   - ' <click:run_command:''/npcadmin near''>{warning}/npcadmin near [rayon]</click> {letters_black}» {letters}ceux autour de toi'
-  - ' <click:suggest_command:''/npcadmin import ''>{warning}/npcadmin import <plugin> [replace]</click> {letters_black}» {letters}Citizens, FancyNpcs'
+  - ' <click:suggest_command:''/npcadmin import ''>{warning}/npcadmin import <plugin> [replace]</click> {letters_black}» {letters}Citizens, FancyNpcs, ZNPCsPlus'
   - ' <click:run_command:''/npcadmin reload''>{warning}/npcadmin reload</click> {letters_black}» {letters}relire npcs.yml'
   - ' <click:run_command:''/npcadmin group list''>{warning}/npcadmin group list|play|stop|pause|resume</click> {letters_black}» {letters}des PNJ qui bougent ensemble'
   - ' <click:run_command:''/npcadmin animations''>{warning}/npcadmin animations [fichier]</click> {letters_black}» {letters}les clips que joue anim:'

@@ -48,7 +48,7 @@ help:
   - ' <click:run_command:''/npcadmin''>{warning}/npcadmin</click> {letters_black}» {letters}tüm NPC''ler, bir menüde'
   - ' <click:suggest_command:''/npcadmin create ''>{warning}/npcadmin create <ad> [skin]</click> {letters_black}» {letters}burada yeni bir tane'
   - ' <click:run_command:''/npcadmin near''>{warning}/npcadmin near [yarıçap]</click> {letters_black}» {letters}yakınındakiler'
-  - ' <click:suggest_command:''/npcadmin import ''>{warning}/npcadmin import <plugin> [replace]</click> {letters_black}» {letters}Citizens, FancyNpcs'
+  - ' <click:suggest_command:''/npcadmin import ''>{warning}/npcadmin import <plugin> [replace]</click> {letters_black}» {letters}Citizens, FancyNpcs, ZNPCsPlus'
   - ' <click:run_command:''/npcadmin reload''>{warning}/npcadmin reload</click> {letters_black}» {letters}npcs.yml dosyasını yeniden oku'
   - ' <click:run_command:''/npcadmin group list''>{warning}/npcadmin group list|play|stop|pause|resume</click> {letters_black}» {letters}birlikte hareket eden NPC''ler'
   - ' <click:run_command:''/npcadmin animations''>{warning}/npcadmin animations [dosya]</click> {letters_black}» {letters}anim: ile oynatılan klipler'

@@ -188,7 +188,7 @@ public record NpcsMessages(
                         " <click:run_command:'/npcadmin'>{warning}/npcadmin</click> {letters_black}» {letters}every NPC, on a screen",
                         " <click:suggest_command:'/npcadmin create '>{warning}/npcadmin create <name> [skin]</click> {letters_black}» {letters}a new one here",
                         " <click:run_command:'/npcadmin near'>{warning}/npcadmin near [radius]</click> {letters_black}» {letters}the ones around you",
-                        " <click:suggest_command:'/npcadmin import '>{warning}/npcadmin import <plugin> [replace]</click> {letters_black}» {letters}Citizens, FancyNpcs",
+                        " <click:suggest_command:'/npcadmin import '>{warning}/npcadmin import <plugin> [replace]</click> {letters_black}» {letters}Citizens, FancyNpcs, ZNPCsPlus",
                         " <click:run_command:'/npcadmin reload'>{warning}/npcadmin reload</click> {letters_black}» {letters}read npcs.yml again",
                         " <click:run_command:'/npcadmin group list'>{warning}/npcadmin group list|play|stop|pause|resume</click> {letters_black}» {letters}NPCs moving as one",
                         " <click:run_command:'/npcadmin animations'>{warning}/npcadmin animations [file]</click> {letters_black}» {letters}the clips anim: plays",
