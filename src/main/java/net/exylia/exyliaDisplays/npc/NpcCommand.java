@@ -22,6 +22,7 @@ import revxrsal.commands.brigadier.annotations.BType;
 import revxrsal.commands.annotation.CommandPlaceholder;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Single;
+import net.exylia.lib.command.lamp.Ids;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.annotation.SuggestWith;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
@@ -65,7 +66,7 @@ public final class NpcCommand {
 
     /** Its editor for a player, its details for the console. */
     @Subcommand("<name>")
-    public void open(CommandSender sender, @Single @SuggestWith(Names.class) String name) {
+    public void open(CommandSender sender, @Ids("npc") String name) {
         if (sender instanceof Player player) {
             if (exists(player, name)) NpcViews.openHub(player, name);
         } else {
@@ -74,7 +75,7 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> info")
-    public void info(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void info(CommandSender sender, @Ids("npc") String name) {
         StoredNpc npc = NpcModule.get().store().get(name).orElse(null);
         if (npc == null) {
             send(sender, messages().notFound(), Values.of().putText("name", name));
@@ -84,7 +85,7 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> equipment")
-    public void equipment(Player player, @SuggestWith(Names.class) String name) {
+    public void equipment(Player player, @Ids("npc") String name) {
         if (exists(player, name)) NpcViews.openEquipment(player, name);
     }
 
@@ -94,34 +95,34 @@ public final class NpcCommand {
 
     /** Typed on purpose, so it deletes at once: no confirmation and no screen, unlike the delete button. */
     @Subcommand("<name> delete")
-    public void delete(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void delete(CommandSender sender, @Ids("npc") String name) {
         send(sender, NpcModule.get().store().delete(name) ? messages().deleted() : messages().notFound(),
                 Values.of().putText("name", name));
     }
 
     @Subcommand("<name> rename")
-    public void rename(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) String renamed) {
+    public void rename(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) String renamed) {
         NpcDialogs.rename(sender, name, renamed.toLowerCase(Locale.ROOT));
     }
 
     @Subcommand("<name> clone")
-    public void cloneNpc(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) String copy) {
+    public void cloneNpc(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) String copy) {
         NpcDialogs.copy(sender, name, copy.toLowerCase(Locale.ROOT));
     }
 
     /** Puts it back as it was before its last change, from a command, a screen or the file. */
     @Subcommand("<name> undo")
-    public void undo(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void undo(CommandSender sender, @Ids("npc") String name) {
         NpcDialogs.undo(sender, name);
     }
 
     @Subcommand("<name> enable")
-    public void enable(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void enable(CommandSender sender, @Ids("npc") String name) {
         state(sender, name, true);
     }
 
     @Subcommand("<name> disable")
-    public void disable(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void disable(CommandSender sender, @Ids("npc") String name) {
         state(sender, name, false);
     }
 
@@ -130,12 +131,12 @@ public final class NpcCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> tp")
-    public void tp(Player player, @SuggestWith(Names.class) String name) {
+    public void tp(Player player, @Ids("npc") String name) {
         NpcActions.teleport(player, name);
     }
 
     @Subcommand("<name> movehere")
-    public void moveHere(Player player, @SuggestWith(Names.class) String name) {
+    public void moveHere(Player player, @Ids("npc") String name) {
         Wizards.of(ExyliaDisplays.getInstance().getPlugin()).setup(player).spawn("NPC SPOT", name, where -> {
             Place here = Place.of(where);
             edited(player, name, current -> current.withLocation(here), messages().moved(), Values.of());
@@ -144,7 +145,7 @@ public final class NpcCommand {
 
     /** Moves it without turning it; the world stays the same unless one is given. */
     @Subcommand("<name> move")
-    public void move(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) double x,
+    public void move(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) double x,
                      @SuggestWith(NpcSuggestions.class) double y, @SuggestWith(NpcSuggestions.class) double z,
                      @Optional @SuggestWith(NpcSuggestions.class) String world) {
         property(sender, name, "location", NpcViews.number(x) + " " + NpcViews.number(y) + " " + NpcViews.number(z),
@@ -153,14 +154,14 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> center")
-    public void centre(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void centre(CommandSender sender, @Ids("npc") String name) {
         StoredNpc saved = edited(sender, name, current -> current.withLocation(current.location().centred()), null, Values.of());
         if (saved != null) set(sender, name, "location", NpcViews.xyz(saved));
     }
 
     /** Turns it: yaw 0 south, 90 west, 180 north, -90 east; pitch looks down (positive) or up. */
     @Subcommand("<name> rotate")
-    public void rotate(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) double yaw,
+    public void rotate(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) double yaw,
                        @Optional @SuggestWith(NpcSuggestions.class) Double pitch) {
         double tilt = pitch == null ? 0 : pitch;
         if (tilt < -90 || tilt > 90) {
@@ -178,23 +179,23 @@ public final class NpcCommand {
 
     /** Turns it, where it stands, to face the player. */
     @Subcommand("<name> face")
-    public void face(Player player, @SuggestWith(Names.class) String name) {
+    public void face(Player player, @Ids("npc") String name) {
         NpcDialogs.faceMe(player, player, name);
     }
 
     /** Fine adjustment with the mouse wheel; again saves it. See {@link NpcAdjust}. */
     @Subcommand("<name> adjust")
-    public void adjust(Player player, @SuggestWith(Names.class) String name) {
+    public void adjust(Player player, @Ids("npc") String name) {
         NpcModule.get().adjust().toggle(player, name);
     }
 
     @Subcommand("<name> adjust save")
-    public void adjustSave(Player player, @SuggestWith(Names.class) String name) {
+    public void adjustSave(Player player, @Ids("npc") String name) {
         NpcModule.get().adjust().finish(player, name, true);
     }
 
     @Subcommand("<name> adjust cancel")
-    public void adjustCancel(Player player, @SuggestWith(Names.class) String name) {
+    public void adjustCancel(Player player, @Ids("npc") String name) {
         NpcModule.get().adjust().finish(player, name, false);
     }
 
@@ -208,7 +209,7 @@ public final class NpcCommand {
      * own, or {@code @none} for the default.
      */
     @Subcommand("<name> skin")
-    public void skin(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void skin(CommandSender sender, @Ids("npc") String name,
                      @SuggestWith(NpcSuggestions.class) @BType(TokenArgument.class) String skin,
                      @SuggestWith(NpcSuggestions.class) @Optional @Single String fallback) {
         StoredNpc.Skin parsed = StoredNpc.Skin.parse(skin);
@@ -224,19 +225,19 @@ public final class NpcCommand {
 
     /** An uploaded skin's texture value and signature, as mineskin.org gives them. */
     @Subcommand("<name> texture")
-    public void texture(CommandSender sender, @SuggestWith(Names.class) String name, String value,
+    public void texture(CommandSender sender, @Ids("npc") String name, String value,
                         @Optional String signature) {
         String sign = signature == null ? "" : signature.trim();
         property(sender, name, "skin", "texture", current -> current.withSkin(StoredNpc.Skin.texture(value.trim(), sign)));
     }
 
     @Subcommand("<name> pose")
-    public void pose(CommandSender sender, @SuggestWith(Names.class) String name, NpcPose pose) {
+    public void pose(CommandSender sender, @Ids("npc") String name, NpcPose pose) {
         property(sender, name, "pose", pose.name().toLowerCase(Locale.ROOT), current -> current.withPose(pose));
     }
 
     @Subcommand("<name> scale")
-    public void scale(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) double scale) {
+    public void scale(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) double scale) {
         if (scale < 0.0625 || scale > 16) {
             invalid(sender, "scale", NpcViews.number(scale), "0.0625 - 16");
             return;
@@ -246,7 +247,7 @@ public final class NpcCommand {
 
     /** An outline colour as {@code #RRGGBB}, or {@code none}. */
     @Subcommand("<name> glow")
-    public void glow(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) String colour) {
+    public void glow(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) String colour) {
         String glow = colour.equalsIgnoreCase("none") || colour.equalsIgnoreCase("off") ? "" : colour.trim();
         if (!glow.isEmpty() && !StoredNpc.isColour(glow)) {
             send(sender, messages().invalidColour(), Values.of().putText("value", colour));
@@ -262,7 +263,7 @@ public final class NpcCommand {
      * {@code clear} empties every slot.
      */
     @Subcommand("<name> equip")
-    public void equip(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void equip(CommandSender sender, @Ids("npc") String name,
                       @SuggestWith(NpcSuggestions.class) String slot,
                       @Optional @SuggestWith(NpcSuggestions.class) String item) {
         if (slot.equalsIgnoreCase("clear")) {
@@ -292,7 +293,7 @@ public final class NpcCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> look")
-    public void look(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void look(CommandSender sender, @Ids("npc") String name,
                      @SuggestWith(NpcSuggestions.class) String mode,
                      @Optional @SuggestWith(NpcSuggestions.class) Double range) {
         // Written the way npcs.yml writes it (each-viewer), or as the constant (EACH_VIEWER).
@@ -313,7 +314,7 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> viewdistance")
-    public void viewDistance(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) double blocks) {
+    public void viewDistance(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) double blocks) {
         if (blocks <= 0) {
             invalid(sender, "view-distance", NpcViews.number(blocks), "> 0");
             return;
@@ -323,7 +324,7 @@ public final class NpcCommand {
 
     /** Without a permission, everyone sees it. */
     @Subcommand("<name> permission")
-    public void permission(CommandSender sender, @SuggestWith(Names.class) String name, @Optional @SuggestWith(NpcSuggestions.class) String permission) {
+    public void permission(CommandSender sender, @Ids("npc") String name, @Optional @SuggestWith(NpcSuggestions.class) String permission) {
         String value = permission == null ? "" : permission.trim();
         property(sender, name, "permission", value.isEmpty() ? "-" : value, current -> current.withPermission(value));
     }
@@ -333,13 +334,13 @@ public final class NpcCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> label set")
-    public void labelSet(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void labelSet(CommandSender sender, @Ids("npc") String name,
                          @SuggestWith(NpcSuggestions.class) String text) {
         label(sender, name, current -> List.of(text));
     }
 
     @Subcommand("<name> label add")
-    public void labelAdd(CommandSender sender, @SuggestWith(Names.class) String name, String text) {
+    public void labelAdd(CommandSender sender, @Ids("npc") String name, String text) {
         label(sender, name, current -> {
             List<String> lines = new ArrayList<>(current);
             lines.add(text);
@@ -348,7 +349,7 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> label remove")
-    public void labelRemove(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) int line) {
+    public void labelRemove(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) int line) {
         StoredNpc npc = NpcModule.get().store().get(name).orElse(null);
         if (npc != null && (line < 1 || line > npc.label().lines().size())) {
             invalid(sender, "label line", String.valueOf(line), "1 - " + npc.label().lines().size());
@@ -362,13 +363,13 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> label clear")
-    public void labelClear(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void labelClear(CommandSender sender, @Ids("npc") String name) {
         edited(sender, name, current -> current.withLabelLines(List.of()), messages().labelCleared(), Values.of());
     }
 
     /** The gap between the top of its head and the label's bottom line. */
     @Subcommand("<name> label height")
-    public void labelHeight(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) double blocks) {
+    public void labelHeight(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) double blocks) {
         property(sender, name, "label height", NpcViews.number(blocks), current -> current.withLabel(
                 new StoredNpc.Label(current.label().lines(), blocks)));
     }
@@ -386,8 +387,8 @@ public final class NpcCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> link")
-    public void link(CommandSender sender, @SuggestWith(Names.class) String name,
-                     @SuggestWith(Holograms.class) String hologram) {
+    public void link(CommandSender sender, @Ids("npc") String name,
+                     @Ids("hologram") String hologram) {
         HologramModule holograms = HologramModule.get();
         if (holograms == null) {
             send(sender, messages().hologramsOff(), Values.of());
@@ -402,7 +403,7 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> unlink")
-    public void unlink(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void unlink(CommandSender sender, @Ids("npc") String name) {
         edited(sender, name, current -> current.withLinkedHologram(""), messages().unlinked(), Values.of());
     }
 
@@ -411,7 +412,7 @@ public final class NpcCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> action add")
-    public void actionAdd(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void actionAdd(CommandSender sender, @Ids("npc") String name,
                           @SuggestWith(NpcSuggestions.class) String line) {
         StoredNpc saved = edited(sender, name, current -> current.addAction(line), null, Values.of());
         if (saved != null) {
@@ -421,7 +422,7 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> action set")
-    public void actionSet(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void actionSet(CommandSender sender, @Ids("npc") String name,
                           @SuggestWith(NpcSuggestions.class) int index, @SuggestWith(NpcSuggestions.class) String line) {
         StoredNpc npc = NpcModule.get().store().get(name).orElse(null);
         if (npc == null) {
@@ -438,7 +439,7 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> action remove")
-    public void actionRemove(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) int index) {
+    public void actionRemove(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) int index) {
         StoredNpc npc = NpcModule.get().store().get(name).orElse(null);
         if (npc == null) {
             send(sender, messages().notFound(), Values.of().putText("name", name));
@@ -454,13 +455,13 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> action clear")
-    public void actionClear(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void actionClear(CommandSender sender, @Ids("npc") String name) {
         edited(sender, name, current -> current.withInteractions(current.interactions().withActions(List.of())),
                 messages().actionsCleared(), Values.of());
     }
 
     @Subcommand("<name> action list")
-    public void actionList(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void actionList(CommandSender sender, @Ids("npc") String name) {
         StoredNpc npc = NpcModule.get().store().get(name).orElse(null);
         if (npc == null) {
             send(sender, messages().notFound(), Values.of().putText("name", name));
@@ -479,7 +480,7 @@ public final class NpcCommand {
 
     /** Who may use it; without a permission, everyone. */
     @Subcommand("<name> action permission")
-    public void actionPermission(CommandSender sender, @SuggestWith(Names.class) String name, @Optional @SuggestWith(NpcSuggestions.class) String permission) {
+    public void actionPermission(CommandSender sender, @Ids("npc") String name, @Optional @SuggestWith(NpcSuggestions.class) String permission) {
         String value = permission == null ? "" : permission.trim();
         interactions(sender, name, "use permission", value.isEmpty() ? "-" : value,
                 click -> new StoredNpc.Interactions(click.actions(), value, click.cooldown(), click.denyMessage(),
@@ -488,7 +489,7 @@ public final class NpcCommand {
 
     /** Between two uses by the same player: {@code 500ms}, {@code 2s}, {@code 1m}, or 0. */
     @Subcommand("<name> action cooldown")
-    public void actionCooldown(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) String time) {
+    public void actionCooldown(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) String time) {
         long millis = NpcDialogs.cooldown(time);
         if (millis < 0) {
             invalid(sender, "cooldown", time, "500ms, 2s, 1m, 0");
@@ -501,7 +502,7 @@ public final class NpcCommand {
 
     /** Told to a player without the permission; without text, the one in messages/npcs.yml. */
     @Subcommand("<name> action denymessage")
-    public void actionDenyMessage(CommandSender sender, @SuggestWith(Names.class) String name, @Optional @SuggestWith(NpcSuggestions.class) String text) {
+    public void actionDenyMessage(CommandSender sender, @Ids("npc") String name, @Optional @SuggestWith(NpcSuggestions.class) String text) {
         String value = text == null ? "" : text.trim();
         interactions(sender, name, "deny message", value.isEmpty() ? "-" : value,
                 click -> new StoredNpc.Interactions(click.actions(), click.permission(), click.cooldown(), value,
@@ -510,7 +511,7 @@ public final class NpcCommand {
 
     /** Told to a player still waiting; without text, the one in messages/npcs.yml. */
     @Subcommand("<name> action cooldownmessage")
-    public void actionCooldownMessage(CommandSender sender, @SuggestWith(Names.class) String name, @Optional @SuggestWith(NpcSuggestions.class) String text) {
+    public void actionCooldownMessage(CommandSender sender, @Ids("npc") String name, @Optional @SuggestWith(NpcSuggestions.class) String text) {
         String value = text == null ? "" : text.trim();
         interactions(sender, name, "cooldown message", value.isEmpty() ? "-" : value,
                 click -> new StoredNpc.Interactions(click.actions(), click.permission(), click.cooldown(),
@@ -518,7 +519,7 @@ public final class NpcCommand {
     }
 
     @Subcommand("<name> action faceclicker")
-    public void actionFaceClicker(CommandSender sender, @SuggestWith(Names.class) String name, boolean value) {
+    public void actionFaceClicker(CommandSender sender, @Ids("npc") String name, boolean value) {
         interactions(sender, name, "face clicker", String.valueOf(value),
                 click -> new StoredNpc.Interactions(click.actions(), click.permission(), click.cooldown(),
                         click.denyMessage(), click.cooldownMessage(), value));
@@ -535,7 +536,7 @@ public final class NpcCommand {
      * An animation is vanilla moves or one performance ({@code anim:}, {@code emote:}, {@code keys:}).
      */
     @Subcommand("<name> animation")
-    public void animation(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void animation(CommandSender sender, @Ids("npc") String name,
                           @SuggestWith(NpcSuggestions.class) String trigger,
                           @Optional @SuggestWith(NpcSuggestions.class) String value) {
         String text = value == null || value.isBlank() || value.trim().equalsIgnoreCase("none")
@@ -605,7 +606,7 @@ public final class NpcCommand {
      * everyone within its perform-range, and says so when it was skipped.
      */
     @Subcommand("<name> play")
-    public void play(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(NpcSuggestions.class) String animation) {
+    public void play(CommandSender sender, @Ids("npc") String name, @SuggestWith(NpcSuggestions.class) String animation) {
         if (!exists(sender, name) || !NpcDialogs.readable(sender, animation)) return;
         var live = NpcModule.get().renderer().live(name);
         if (live.isEmpty()) {
@@ -634,7 +635,7 @@ public final class NpcCommand {
 
     /** Ends what it plays now; a continuous idle comes back on its own unless it is paused. */
     @Subcommand("<name> stop")
-    public void stop(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void stop(CommandSender sender, @Ids("npc") String name) {
         if (!exists(sender, name)) return;
         var live = NpcModule.get().renderer().live(name);
         Values values = Values.of().putText("name", name);
@@ -647,12 +648,12 @@ public final class NpcCommand {
 
     /** No idle, greeting, click animation or head turning until resumed; clicks still run. Not saved. */
     @Subcommand("<name> pause")
-    public void pause(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void pause(CommandSender sender, @Ids("npc") String name) {
         paused(sender, name, true);
     }
 
     @Subcommand("<name> resume")
-    public void resume(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void resume(CommandSender sender, @Ids("npc") String name) {
         paused(sender, name, false);
     }
 
@@ -668,7 +669,7 @@ public final class NpcCommand {
      * as {@code animation idle-group}.
      */
     @Subcommand("<name> group")
-    public void group(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void group(CommandSender sender, @Ids("npc") String name,
                       @Single @SuggestWith(NpcSuggestions.class) String group) {
         String key = StoredNpc.group(group);
         if (key == null) {
@@ -680,7 +681,7 @@ public final class NpcCommand {
 
     /** Sits on an invisible seat, hips at its location, or stands. */
     @Subcommand("<name> sit")
-    public void sit(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void sit(CommandSender sender, @Ids("npc") String name,
                     @revxrsal.commands.annotation.Suggest({"on", "off"}) String state) {
         Boolean sitting = onOff(state);
         if (sitting == null) {

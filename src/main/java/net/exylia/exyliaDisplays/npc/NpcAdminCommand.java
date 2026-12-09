@@ -21,6 +21,7 @@ import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.CommandPlaceholder;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Single;
+import net.exylia.lib.command.lamp.Ids;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.annotation.Suggest;
 import revxrsal.commands.annotation.SuggestWith;
@@ -191,8 +192,8 @@ public final class NpcAdminCommand {
      * stay in step. Vanilla moves play on each NPC shown.
      */
     @Subcommand("group play")
-    public void groupPlay(CommandSender sender, @Single @SuggestWith(Groups.class) String group,
-                          @SuggestWith(GroupAnimations.class) String animation) {
+    public void groupPlay(CommandSender sender, @Ids("npc-group") String group,
+                          @Ids("npc-animation") String animation) {
         List<String> names = members(sender, group);
         if (names == null || !NpcDialogs.readable(sender, animation)) return;
         List<PlacedNpc> live = live(names);
@@ -211,7 +212,7 @@ public final class NpcAdminCommand {
     }
 
     @Subcommand("group stop")
-    public void groupStop(CommandSender sender, @SuggestWith(Groups.class) String group) {
+    public void groupStop(CommandSender sender, @Ids("npc-group") String group) {
         List<String> names = members(sender, group);
         if (names == null) return;
         int stopped = (int) live(names).stream().filter(PlacedNpc::stopPerformance).count();
@@ -220,12 +221,12 @@ public final class NpcAdminCommand {
     }
 
     @Subcommand("group pause")
-    public void groupPause(CommandSender sender, @SuggestWith(Groups.class) String group) {
+    public void groupPause(CommandSender sender, @Ids("npc-group") String group) {
         groupPaused(sender, group, true);
     }
 
     @Subcommand("group resume")
-    public void groupResume(CommandSender sender, @SuggestWith(Groups.class) String group) {
+    public void groupResume(CommandSender sender, @Ids("npc-group") String group) {
         groupPaused(sender, group, false);
     }
 
@@ -261,7 +262,7 @@ public final class NpcAdminCommand {
      * Blockbench is listed at once.
      */
     @Subcommand("animations")
-    public void animations(CommandSender sender, @Optional @SuggestWith(AnimationFiles.class) String file) {
+    public void animations(CommandSender sender, @Optional @Ids("npc-animation-file") String file) {
         NpcsMessages.Playback words = messages().playback();
         Map<String, List<RagdollAnimations.Clip>> files = NpcPerformances.catalog().files().get();
         if (file != null && !file.isBlank()) {

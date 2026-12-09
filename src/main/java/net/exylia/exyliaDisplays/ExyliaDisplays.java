@@ -22,7 +22,7 @@ import net.exylia.lib.text.Prefixes;
 import org.bukkit.Server;
 import org.bukkit.plugin.java.JavaPlugin;
 import revxrsal.commands.Lamp;
-import revxrsal.commands.bukkit.BukkitLamp;
+import net.exylia.lib.command.lamp.ExyliaLamp;
 import revxrsal.commands.bukkit.actor.BukkitCommandActor;
 
 import java.io.File;
@@ -85,7 +85,16 @@ public final class ExyliaDisplays {
 
         actions = Actions.of(plugin, NAMESPACE);
         menus = new DisplayMenus(this, NAMESPACE);
-        lamp = BukkitLamp.builder(plugin).build();
+        lamp = ExyliaLamp.of(plugin)
+                .ids("npc", () -> new net.exylia.exyliaDisplays.npc.NpcCommand.Names().suggest(List.of(), null))
+                .ids("npc-group", () -> new net.exylia.exyliaDisplays.npc.NpcAdminCommand.Groups().suggest(List.of(), null))
+                .ids("npc-animation", () -> new net.exylia.exyliaDisplays.npc.NpcAdminCommand.GroupAnimations().suggest(List.of(), null))
+                .ids("npc-animation-file", () -> new net.exylia.exyliaDisplays.npc.NpcAdminCommand.AnimationFiles().suggest(List.of(), null))
+                .ids("hologram", () -> new net.exylia.exyliaDisplays.hologram.HologramCommand.Names().suggest(List.of(), null))
+                .ids("hologram-template", () -> net.exylia.exyliaDisplays.hologram.HologramModule.get() == null
+                        ? List.of() : net.exylia.exyliaDisplays.hologram.HologramModule.get().templates().names())
+                .ids("hologram-tag", () -> new net.exylia.exyliaDisplays.hologram.HologramCommand.Tags().suggest(List.of(), null))
+                .build();
 
         for (Supplier<DisplayModule> factory : Modules.all()) {
             DisplayModule module = factory.get();

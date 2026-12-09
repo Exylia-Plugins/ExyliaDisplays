@@ -19,6 +19,7 @@ import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.CommandPlaceholder;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Single;
+import net.exylia.lib.command.lamp.Ids;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.annotation.SuggestWith;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
@@ -78,7 +79,7 @@ public final class HologramCommand {
 
     /** Its editor for a player, its details for the console. */
     @Subcommand("<name>")
-    public void open(CommandSender sender, @Single @SuggestWith(Names.class) String name) {
+    public void open(CommandSender sender, @Ids("hologram") String name) {
         if (sender instanceof Player player) {
             if (exists(player, name)) HologramViews.openHub(player, name);
         } else {
@@ -87,12 +88,12 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> lines")
-    public void lines(Player player, @SuggestWith(Names.class) String name) {
+    public void lines(Player player, @Ids("hologram") String name) {
         if (exists(player, name)) HologramViews.openLines(player, name);
     }
 
     @Subcommand("<name> info")
-    public void info(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void info(CommandSender sender, @Ids("hologram") String name) {
         StoredHologram hologram = HologramModule.get().store().get(name).orElse(null);
         if (hologram == null) {
             send(sender, messages().notFound(), Values.of().putText("name", name));
@@ -121,48 +122,48 @@ public final class HologramCommand {
 
     /** Typed on purpose, so it deletes at once: no confirmation and no screen, unlike the delete button. */
     @Subcommand("<name> delete")
-    public void delete(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void delete(CommandSender sender, @Ids("hologram") String name) {
         Values values = Values.of().putText("name", name);
         send(sender, HologramModule.get().store().delete(name) ? messages().deleted() : messages().notFound(), values);
     }
 
     @Subcommand("<name> rename")
-    public void rename(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) String renamed) {
+    public void rename(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) String renamed) {
         HologramDialogs.rename(sender, name, renamed.toLowerCase(Locale.ROOT));
     }
 
     @Subcommand("<name> clone")
-    public void cloneHologram(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) String copy) {
+    public void cloneHologram(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) String copy) {
         HologramDialogs.copy(sender, name, copy.toLowerCase(Locale.ROOT));
     }
 
     /** Puts it back as it was before its last change, from a command, a screen or the file. */
     @Subcommand("<name> undo")
-    public void undo(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void undo(CommandSender sender, @Ids("hologram") String name) {
         HologramDialogs.undo(sender, name);
     }
 
     /** Keeps its look under a name, replacing a template of that name. */
     @Subcommand("<name> savetemplate")
-    public void saveTemplate(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void saveTemplate(CommandSender sender, @Ids("hologram") String name,
                              @SuggestWith(Templates.class) String template) {
         HologramDialogs.saveTemplate(sender, name, template.toLowerCase(Locale.ROOT));
     }
 
     /** Dresses it as a template: lines, pages, appearance, refresh and click. */
     @Subcommand("<name> applytemplate")
-    public void applyTemplate(CommandSender sender, @SuggestWith(Names.class) String name,
-                              @SuggestWith(Templates.class) String template) {
+    public void applyTemplate(CommandSender sender, @Ids("hologram") String name,
+                              @Ids("hologram-template") String template) {
         HologramDialogs.applyTemplate(sender, name, template.toLowerCase(Locale.ROOT));
     }
 
     @Subcommand("<name> enable")
-    public void enable(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void enable(CommandSender sender, @Ids("hologram") String name) {
         state(sender, name, true);
     }
 
     @Subcommand("<name> disable")
-    public void disable(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void disable(CommandSender sender, @Ids("hologram") String name) {
         state(sender, name, false);
     }
 
@@ -171,12 +172,12 @@ public final class HologramCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> tp")
-    public void tp(Player player, @SuggestWith(Names.class) String name) {
+    public void tp(Player player, @Ids("hologram") String name) {
         HologramActions.teleport(player, name);
     }
 
     @Subcommand("<name> movehere")
-    public void moveHere(Player player, @SuggestWith(Names.class) String name) {
+    public void moveHere(Player player, @Ids("hologram") String name) {
         Wizards.of(ExyliaDisplays.getInstance().getPlugin()).setup(player).spawn("HOLOGRAM SPOT", name, where -> {
             Position here = Position.facing(where);
             edited(player, name, current -> current.withLocation(here), messages().moved(), Values.of());
@@ -184,7 +185,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> move")
-    public void move(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) double x,
+    public void move(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) double x,
                      @SuggestWith(HologramSuggestions.class) double y, @SuggestWith(HologramSuggestions.class) double z,
                      @Optional @SuggestWith(HologramSuggestions.class) String world) {
         edited(sender, name, current -> current.withLocation(new Position(
@@ -193,13 +194,13 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> center")
-    public void centre(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void centre(CommandSender sender, @Ids("hologram") String name) {
         edited(sender, name, current -> current.withLocation(current.location().centred()), messages().centred(), Values.of());
     }
 
     /** Turns it: yaw 0 south, 90 west, 180 north, -90 east; pitch tilts it, -90 to 90. */
     @Subcommand("<name> rotate")
-    public void rotate(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) float yaw,
+    public void rotate(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) float yaw,
                        @Optional @SuggestWith(HologramSuggestions.class) Float pitch) {
         float tilt = pitch == null ? 0f : pitch;
         if (tilt < -90 || tilt > 90) {
@@ -212,7 +213,7 @@ public final class HologramCommand {
 
     /** Turns it to face the player, without moving it. */
     @Subcommand("<name> face")
-    public void face(Player player, @SuggestWith(Names.class) String name) {
+    public void face(Player player, @Ids("hologram") String name) {
         float yaw = Position.facing(player.getLocation()).yaw();
         StoredHologram saved = edited(player, name, current -> current.withFacing(yaw, 0f), null, Values.of());
         if (saved != null) facingSet(player, name, saved);
@@ -220,17 +221,17 @@ public final class HologramCommand {
 
     /** Fine adjustment with the mouse wheel; again saves it. See {@link HologramAdjust}. */
     @Subcommand("<name> adjust")
-    public void adjust(Player player, @SuggestWith(Names.class) String name) {
+    public void adjust(Player player, @Ids("hologram") String name) {
         HologramModule.get().adjust().toggle(player, name);
     }
 
     @Subcommand("<name> adjust save")
-    public void adjustSave(Player player, @SuggestWith(Names.class) String name) {
+    public void adjustSave(Player player, @Ids("hologram") String name) {
         HologramModule.get().adjust().finish(player, name, true);
     }
 
     @Subcommand("<name> adjust cancel")
-    public void adjustCancel(Player player, @SuggestWith(Names.class) String name) {
+    public void adjustCancel(Player player, @Ids("hologram") String name) {
         HologramModule.get().adjust().finish(player, name, false);
     }
 
@@ -244,29 +245,29 @@ public final class HologramCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> addline")
-    public void addLine(CommandSender sender, @SuggestWith(Names.class) String name, String text) {
+    public void addLine(CommandSender sender, @Ids("hologram") String name, String text) {
         addLine(sender, name, 1, text);
     }
 
     @Subcommand("<name> setline")
-    public void setLine(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int line,
+    public void setLine(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int line,
                         @SuggestWith(HologramSuggestions.class) String text) {
         setLine(sender, name, 1, line, text);
     }
 
     @Subcommand("<name> insertline")
-    public void insertLine(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int line,
+    public void insertLine(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int line,
                         @SuggestWith(HologramSuggestions.class) String text) {
         insertLine(sender, name, 1, line, text);
     }
 
     @Subcommand("<name> removeline")
-    public void removeLine(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int line) {
+    public void removeLine(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int line) {
         removeLine(sender, name, 1, line);
     }
 
     @Subcommand("<name> moveline")
-    public void moveLine(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int from,
+    public void moveLine(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int from,
                          @SuggestWith(HologramSuggestions.class) int to) {
         moveLine(sender, name, 1, from, to);
     }
@@ -276,8 +277,8 @@ public final class HologramCommand {
      * {@code reset}, the tag is taken off and the line follows the hologram again.
      */
     @Subcommand("<name> line")
-    public void lineTag(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int line,
-                        @SuggestWith(Tags.class) String tag,
+    public void lineTag(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int line,
+                        @Ids("hologram-tag") String tag,
                         @Optional @SuggestWith(HologramSuggestions.class) String value) {
         lineTag(sender, name, 1, line, tag, value);
     }
@@ -287,13 +288,13 @@ public final class HologramCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> page add")
-    public void pageAdd(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void pageAdd(CommandSender sender, @Ids("hologram") String name) {
         StoredHologram saved = edited(sender, name, StoredHologram::addPage, null, Values.of());
         if (saved != null) pagesSet(sender, name, saved);
     }
 
     @Subcommand("<name> page remove")
-    public void pageRemove(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int page) {
+    public void pageRemove(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int page) {
         if (!hasPage(sender, name, page)) return;
         StoredHologram saved = edited(sender, name, current -> current.removePage(page - 1), null, Values.of());
         if (saved != null) pagesSet(sender, name, saved);
@@ -301,14 +302,14 @@ public final class HologramCommand {
 
     /** Turns the hologram to that page for the player who asked; {@code lines} opens the editor. */
     @Subcommand("<name> page")
-    public void page(Player player, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int page) {
+    public void page(Player player, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int page) {
         if (!hasPage(player, name, page)) return;
         Holograms.get(ExyliaDisplays.getInstance().getPlugin(), name).ifPresent(live -> live.page(player, page - 1));
         send(player, messages().propertySet(), Values.of().putText("name", name).putText("property", "page").put("value", page));
     }
 
     @Subcommand("<name> pageinterval")
-    public void pageInterval(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) long ticks) {
+    public void pageInterval(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) long ticks) {
         if (ticks < 0) {
             invalid(sender, "page-interval", String.valueOf(ticks), "0+");
             return;
@@ -317,7 +318,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> page <page> addline")
-    public void addLine(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int page, String text) {
+    public void addLine(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int page, String text) {
         if (!hasPage(sender, name, page)) return;
         StoredHologram saved = edited(sender, name, current -> current.onPage(page - 1, view -> view.addLine(text)), null, Values.of());
         if (saved != null) {
@@ -327,7 +328,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> page <page> setline")
-    public void setLine(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int page,
+    public void setLine(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int page,
                         @SuggestWith(HologramSuggestions.class) int line, @SuggestWith(HologramSuggestions.class) String text) {
         if (hasLine(sender, name, page, line)) {
             edited(sender, name, current -> current.onPage(page - 1, view -> view.setLine(line - 1, text)),
@@ -336,7 +337,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> page <page> insertline")
-    public void insertLine(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int page,
+    public void insertLine(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int page,
                         @SuggestWith(HologramSuggestions.class) int line, @SuggestWith(HologramSuggestions.class) String text) {
         if (!hasPage(sender, name, page)) return;
         int count = HologramModule.get().store().get(name).orElseThrow().pageView(page - 1).lines().size();
@@ -346,7 +347,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> page <page> removeline")
-    public void removeLine(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int page,
+    public void removeLine(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int page,
                            @SuggestWith(HologramSuggestions.class) int line) {
         if (hasLine(sender, name, page, line)) {
             edited(sender, name, current -> current.onPage(page - 1, view -> view.removeLine(line - 1)),
@@ -355,7 +356,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> page <page> moveline")
-    public void moveLine(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int page,
+    public void moveLine(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int page,
                          @SuggestWith(HologramSuggestions.class) int from, @SuggestWith(HologramSuggestions.class) int to) {
         if (hasLine(sender, name, page, from) && hasLine(sender, name, page, to)) {
             edited(sender, name, current -> current.onPage(page - 1, view -> view.moveLine(from - 1, to - 1)),
@@ -364,8 +365,8 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> page <page> line")
-    public void lineTag(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int page,
-                        @SuggestWith(HologramSuggestions.class) int line, @SuggestWith(Tags.class) String tag,
+    public void lineTag(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int page,
+                        @SuggestWith(HologramSuggestions.class) int line, @Ids("hologram-tag") String tag,
                         @Optional @SuggestWith(HologramSuggestions.class) String value) {
         if (!hasLine(sender, name, page, line)) return;
         String raw = HologramModule.get().store().get(name).orElseThrow().pageView(page - 1).lines().get(line - 1);
@@ -483,7 +484,7 @@ public final class HologramCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> billboard")
-    public void billboard(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void billboard(CommandSender sender, @Ids("hologram") String name,
                           @SuggestWith(HologramSuggestions.class) String mode) {
         String value = mode.toUpperCase(Locale.ROOT);
         if (!List.of("CENTER", "VERTICAL", "HORIZONTAL", "FIXED").contains(value)) {
@@ -494,7 +495,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> alignment")
-    public void alignment(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void alignment(CommandSender sender, @Ids("hologram") String name,
                           @SuggestWith(HologramSuggestions.class) String mode) {
         String value = mode.toUpperCase(Locale.ROOT);
         if (!List.of("CENTER", "LEFT", "RIGHT").contains(value)) {
@@ -506,7 +507,7 @@ public final class HologramCommand {
 
     /** One number scales it evenly; three set each axis. */
     @Subcommand("<name> scale")
-    public void scale(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) double x,
+    public void scale(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) double x,
                       @Optional @SuggestWith(HologramSuggestions.class) Double y, @Optional @SuggestWith(HologramSuggestions.class) Double z) {
         double sy = y == null ? x : y;
         double sz = z == null ? x : z;
@@ -523,17 +524,17 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> shadow")
-    public void shadow(CommandSender sender, @SuggestWith(Names.class) String name, boolean value) {
+    public void shadow(CommandSender sender, @Ids("hologram") String name, boolean value) {
         look(sender, name, "shadow", String.valueOf(value), look -> look.shadow = value);
     }
 
     @Subcommand("<name> seethrough")
-    public void seeThrough(CommandSender sender, @SuggestWith(Names.class) String name, boolean value) {
+    public void seeThrough(CommandSender sender, @Ids("hologram") String name, boolean value) {
         look(sender, name, "see-through", String.valueOf(value), look -> look.seeThrough = value);
     }
 
     @Subcommand("<name> linewidth")
-    public void lineWidth(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int pixels) {
+    public void lineWidth(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int pixels) {
         if (pixels < 1) {
             invalid(sender, "line-width", String.valueOf(pixels), "1+");
             return;
@@ -542,7 +543,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> spacing")
-    public void spacing(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) double blocks) {
+    public void spacing(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) double blocks) {
         if (blocks < 0) {
             invalid(sender, "spacing", HologramViews.number(blocks), "0+");
             return;
@@ -551,7 +552,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> opacity")
-    public void opacity(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int value) {
+    public void opacity(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int value) {
         if (value < 0 || value > 255) {
             invalid(sender, "opacity", String.valueOf(value), "0 - 255");
             return;
@@ -561,7 +562,7 @@ public final class HologramCommand {
 
     /** {@code #AARRGGBB}, {@code none} for transparent, or {@code default} for the client's own. */
     @Subcommand("<name> background")
-    public void background(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void background(CommandSender sender, @Ids("hologram") String name,
                            @SuggestWith(HologramSuggestions.class) String value) {
         boolean client = value.equalsIgnoreCase("default");
         String colour = value.equalsIgnoreCase("none") ? "#00000000" : value;
@@ -577,7 +578,7 @@ public final class HologramCommand {
 
     /** A fixed light level, or {@code -1} for the light where it stands. */
     @Subcommand("<name> brightness")
-    public void brightness(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int level) {
+    public void brightness(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int level) {
         if (level < -1 || level > 15) {
             invalid(sender, "brightness", String.valueOf(level), "-1 - 15");
             return;
@@ -587,7 +588,7 @@ public final class HologramCommand {
 
     /** Grows it with the viewer's distance: {@code on}, {@code off}, or {@code <start> <end> <min> <max>}, which turns it on. */
     @Subcommand("<name> distancescale")
-    public void distanceScale(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void distanceScale(CommandSender sender, @Ids("hologram") String name,
                               @SuggestWith(HologramSuggestions.class) String value) {
         StoredHologram hologram = HologramModule.get().store().get(name).orElse(null);
         if (hologram == null) {
@@ -638,7 +639,7 @@ public final class HologramCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> viewdistance")
-    public void viewDistance(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) double blocks) {
+    public void viewDistance(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) double blocks) {
         if (blocks <= 0) {
             invalid(sender, "view-distance", HologramViews.number(blocks), "> 0");
             return;
@@ -648,7 +649,7 @@ public final class HologramCommand {
 
     /** Without a permission, everyone sees it. */
     @Subcommand("<name> permission")
-    public void permission(CommandSender sender, @SuggestWith(Names.class) String name, @Optional @SuggestWith(HologramSuggestions.class) String permission) {
+    public void permission(CommandSender sender, @Ids("hologram") String name, @Optional @SuggestWith(HologramSuggestions.class) String permission) {
         String value = permission == null ? "" : permission.trim();
         property(sender, name, "permission", value.isEmpty() ? "-" : value, current -> current.withPermission(value));
     }
@@ -659,12 +660,12 @@ public final class HologramCommand {
 
     /** Opens the leaderboard window. */
     @Subcommand("<name> leaderboard")
-    public void leaderboard(Player player, @SuggestWith(Names.class) String name) {
+    public void leaderboard(Player player, @Ids("hologram") String name) {
         if (exists(player, name)) HologramDialogs.leaderboard(player, name);
     }
 
     @Subcommand("<name> leaderboard on")
-    public void leaderboardOn(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void leaderboardOn(CommandSender sender, @Ids("hologram") String name) {
         LeaderboardModule boards = LeaderboardModule.get();
         if (boards == null) {
             send(sender, net.exylia.exyliaDisplays.leaderboard.LeaderboardsMessages.get().moduleOff(), Values.of());
@@ -681,14 +682,14 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> leaderboard off")
-    public void leaderboardOff(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void leaderboardOff(CommandSender sender, @Ids("hologram") String name) {
         edited(sender, name, current -> current.withLeaderboard(current.leaderboard().withEnabled(false)),
                 net.exylia.exyliaDisplays.leaderboard.LeaderboardsMessages.get().turnedOff(), Values.of());
     }
 
     /** Keeps the board as plain lines: the places still read the board, but every line can be edited. */
     @Subcommand("<name> leaderboard flatten")
-    public void leaderboardFlatten(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void leaderboardFlatten(CommandSender sender, @Ids("hologram") String name) {
         StoredHologram hologram = HologramModule.get().store().get(name).orElse(null);
         if (hologram == null || !hologram.leaderboard().enabled() || LeaderboardModule.get() == null) {
             leaderboardOn(sender, name);
@@ -700,7 +701,7 @@ public final class HologramCommand {
 
     /** The stats it turns through, by id, separated by commas: {@code kills,deaths}. */
     @Subcommand("<name> leaderboard stats")
-    public void leaderboardStats(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void leaderboardStats(CommandSender sender, @Ids("hologram") String name,
                                  @SuggestWith(BoardStats.class) String stats) {
         List<String> ids = words(stats);
         LeaderboardModule boards = LeaderboardModule.get();
@@ -716,7 +717,7 @@ public final class HologramCommand {
 
     /** The periods it turns through: {@code all-time,weekly}. */
     @Subcommand("<name> leaderboard spans")
-    public void leaderboardSpans(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void leaderboardSpans(CommandSender sender, @Ids("hologram") String name,
                                  @SuggestWith(BoardSpans.class) String spans) {
         List<String> ids = new ArrayList<>();
         for (String word : words(spans)) {
@@ -738,7 +739,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> leaderboard rows")
-    public void leaderboardRows(CommandSender sender, @SuggestWith(Names.class) String name, int rows) {
+    public void leaderboardRows(CommandSender sender, @Ids("hologram") String name, int rows) {
         if (rows < 1 || rows > BoardSection.MAX_ROWS) {
             invalid(sender, "leaderboard rows", String.valueOf(rows), "1 - " + BoardSection.MAX_ROWS);
             return;
@@ -782,13 +783,13 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> perplayer")
-    public void perPlayer(CommandSender sender, @SuggestWith(Names.class) String name, boolean value) {
+    public void perPlayer(CommandSender sender, @Ids("hologram") String name, boolean value) {
         property(sender, name, "per-player", String.valueOf(value), current -> current.withPerPlayer(value));
     }
 
     /** Ticks between refreshes of its placeholders. */
     @Subcommand("<name> refresh")
-    public void refresh(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int ticks) {
+    public void refresh(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int ticks) {
         if (ticks < 1) {
             invalid(sender, "refresh", String.valueOf(ticks), "1+");
             return;
@@ -798,7 +799,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> autoupdate")
-    public void autoUpdate(CommandSender sender, @SuggestWith(Names.class) String name, boolean value) {
+    public void autoUpdate(CommandSender sender, @Ids("hologram") String name, boolean value) {
         property(sender, name, "auto-update", String.valueOf(value), current -> current.withRefresh(
                 new HologramConfig.Refresh(current.refresh().updateInterval(), value)));
     }
@@ -808,13 +809,13 @@ public final class HologramCommand {
     // ------------------------------------------------------------------
 
     @Subcommand("<name> click add")
-    public void clickAdd(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void clickAdd(CommandSender sender, @Ids("hologram") String name,
                          @SuggestWith(HologramSuggestions.class) String action) {
         click(sender, name, "click", action, commands -> commands.add(action));
     }
 
     @Subcommand("<name> click remove")
-    public void clickRemove(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) int action) {
+    public void clickRemove(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) int action) {
         StoredHologram hologram = HologramModule.get().store().get(name).orElse(null);
         if (hologram != null && (action < 1 || action > hologram.click().commands().size())) {
             invalid(sender, "click", String.valueOf(action), "1 - " + hologram.click().commands().size());
@@ -824,12 +825,12 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> click clear")
-    public void clickClear(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void clickClear(CommandSender sender, @Ids("hologram") String name) {
         click(sender, name, "click", "-", commands -> commands.clear());
     }
 
     @Subcommand("<name> click width")
-    public void clickWidth(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) double blocks) {
+    public void clickWidth(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) double blocks) {
         if (blocks <= 0) {
             invalid(sender, "click width", HologramViews.number(blocks), "> 0");
             return;
@@ -840,14 +841,14 @@ public final class HologramCommand {
 
     /** Milliseconds before the same player's next click counts. */
     @Subcommand("<name> click cooldown")
-    public void clickCooldown(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) long millis) {
+    public void clickCooldown(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) long millis) {
         property(sender, name, "click cooldown", Math.max(0, millis) + "ms", current -> current.withClick(
                 StoredHologram.clickWith(current.click(), current.click().commands(), current.click().width(), millis, current.click().hoverScale())));
     }
 
     /** How much it grows while looked at; 1 turns it off. */
     @Subcommand("<name> click hover")
-    public void clickHover(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) double scale) {
+    public void clickHover(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) double scale) {
         if (scale <= 0) {
             invalid(sender, "click hover", HologramViews.number(scale), "> 0");
             return;
@@ -858,7 +859,7 @@ public final class HologramCommand {
 
     /** {@code button} draws a panel behind what can be clicked; {@code none} only grows it. */
     @Subcommand("<name> click style")
-    public void clickStyle(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void clickStyle(CommandSender sender, @Ids("hologram") String name,
                            @SuggestWith(HologramSuggestions.class) String style) {
         String value = style.toUpperCase(Locale.ROOT);
         if (!value.equals(HologramConfig.Click.STYLE_BUTTON) && !value.equals(HologramConfig.Click.STYLE_NONE)) {
@@ -870,7 +871,7 @@ public final class HologramCommand {
 
     /** The panel's colour: a palette name such as {primary}, or #RRGGBB / #AARRGGBB. */
     @Subcommand("<name> click color")
-    public void clickColor(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void clickColor(CommandSender sender, @Ids("hologram") String name,
                            @SuggestWith(HologramSuggestions.class) String colour) {
         if (!panelColour(colour)) {
             invalid(sender, "click color", colour, "{primary}, #RRGGBB, #AARRGGBB");
@@ -881,7 +882,7 @@ public final class HologramCommand {
 
     /** The panel's colour while a player looks at it. */
     @Subcommand("<name> click hovercolor")
-    public void clickHoverColor(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void clickHoverColor(CommandSender sender, @Ids("hologram") String name,
                                 @SuggestWith(HologramSuggestions.class) String colour) {
         if (!panelColour(colour)) {
             invalid(sender, "click hover-color", colour, "{secondary}, #RRGGBB, #AARRGGBB");
@@ -892,7 +893,7 @@ public final class HologramCommand {
 
     /** A sound on every click, as [SOUND] takes it; none clears it. */
     @Subcommand("<name> click sound")
-    public void clickSound(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void clickSound(CommandSender sender, @Ids("hologram") String name,
                            @Optional @SuggestWith(HologramSuggestions.class) String sound) {
         String value = sound == null || sound.isBlank() || sound.equalsIgnoreCase("none") ? "" : sound.trim();
         clickLook(sender, name, "click sound", value.isEmpty() ? "-" : value,
@@ -904,7 +905,7 @@ public final class HologramCommand {
      * {@code remove} removes the button.
      */
     @Subcommand("<name> button")
-    public void button(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void button(CommandSender sender, @Ids("hologram") String name,
                        @SuggestWith(HologramSuggestions.class) String button,
                        @SuggestWith(HologramSuggestions.class) String action) {
         String id = button.toLowerCase(Locale.ROOT);
@@ -947,7 +948,7 @@ public final class HologramCommand {
 
     /** {@code all}: everyone but the players it is hidden from. {@code manual}: only the players it is shown to. */
     @Subcommand("<name> visibility")
-    public void visibilityMode(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void visibilityMode(CommandSender sender, @Ids("hologram") String name,
                                @SuggestWith(HologramSuggestions.class) String mode) {
         String value = mode.toLowerCase(Locale.ROOT);
         if (!value.equals(StoredHologram.Visibility.ALL) && !value.equals(StoredHologram.Visibility.MANUAL)) {
@@ -963,18 +964,18 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> show")
-    public void show(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(Players.class) String player) {
+    public void show(CommandSender sender, @Ids("hologram") String name, @SuggestWith(Players.class) String player) {
         audience(sender, name, player, true);
     }
 
     @Subcommand("<name> hide")
-    public void hide(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(Players.class) String player) {
+    public void hide(CommandSender sender, @Ids("hologram") String name, @SuggestWith(Players.class) String player) {
         audience(sender, name, player, false);
     }
 
     /** The players the mode's list names: who sees it in {@code manual}, who does not in {@code all}. */
     @Subcommand("<name> viewers")
-    public void viewers(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void viewers(CommandSender sender, @Ids("hologram") String name) {
         StoredHologram hologram = HologramModule.get().store().get(name).orElse(null);
         if (hologram == null) {
             send(sender, messages().notFound(), Values.of().putText("name", name));
@@ -990,7 +991,7 @@ public final class HologramCommand {
     }
 
     @Subcommand("<name> viewers clear")
-    public void viewersClear(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void viewersClear(CommandSender sender, @Ids("hologram") String name) {
         edited(sender, name, current -> current.withVisibility(current.visibility().cleared()),
                 messages().audience().cleared(), Values.of());
     }
@@ -1020,19 +1021,19 @@ public final class HologramCommand {
 
     /** Rides a player (by name or UUID), an entity (by UUID), the entity nearest to the player, or an NPC ({@code npc:<name>}). */
     @Subcommand("<name> attach")
-    public void attach(CommandSender sender, @SuggestWith(Names.class) String name,
+    public void attach(CommandSender sender, @Ids("hologram") String name,
                        @SuggestWith(Targets.class) String target) {
         HologramActions.attach(sender, name, target);
     }
 
     @Subcommand("<name> detach")
-    public void detach(CommandSender sender, @SuggestWith(Names.class) String name) {
+    public void detach(CommandSender sender, @Ids("hologram") String name) {
         HologramActions.detach(sender, name);
     }
 
     /** How high above the entity it rides. */
     @Subcommand("<name> attachoffset")
-    public void attachOffset(CommandSender sender, @SuggestWith(Names.class) String name, @SuggestWith(HologramSuggestions.class) double blocks) {
+    public void attachOffset(CommandSender sender, @Ids("hologram") String name, @SuggestWith(HologramSuggestions.class) double blocks) {
         if (blocks < -16 || blocks > 16) {
             invalid(sender, "attach-offset", HologramViews.number(blocks), "-16 - 16");
             return;
