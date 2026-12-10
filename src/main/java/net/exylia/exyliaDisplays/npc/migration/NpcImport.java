@@ -510,10 +510,20 @@ public final class NpcImport {
         }
     }
 
+    /**
+     * The only classes an imported item may contain: the {@code Wrapper} around a map of plain values that
+     * {@code BukkitObjectOutputStream} writes. An import file is not allowed to build anything else on this
+     * classpath.
+     */
+    static final java.io.ObjectInputFilter ITEMS_FILTER = java.io.ObjectInputFilter.Config.createFilter(
+            "maxdepth=64;maxrefs=100000;maxbytes=16777216;"
+                    + "java.lang.*;java.util.*;java.math.*;com.google.common.collect.*;org.bukkit.**;!*");
+
     /** A Bukkit-serialised item as it writes it; without a running server it cannot be read, so it is left out. */
     private static String znpcsItem(String base64) {
         try (var in = new org.bukkit.util.io.BukkitObjectInputStream(
                 new java.io.ByteArrayInputStream(Base64.getDecoder().decode(base64)))) {
+            in.setObjectInputFilter(ITEMS_FILTER);
             ItemStack stack = (ItemStack) in.readObject();
             return stack == null || stack.getType().isAir() ? null : net.exylia.lib.item.Source.of(stack).raw();
         } catch (Exception | LinkageError noServer) {
