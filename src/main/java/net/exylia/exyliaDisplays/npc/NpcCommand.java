@@ -231,6 +231,17 @@ public final class NpcCommand {
         property(sender, name, "skin", "texture", current -> current.withSkin(StoredNpc.Skin.texture(value.trim(), sign)));
     }
 
+    /**
+     * A Blockbench model of {@code plugins/ExyliaDisplays/models} drawn instead of the player body,
+     * or {@code none} for the player body again. Bedrock players keep seeing the player body.
+     */
+    @Subcommand("<name> model")
+    public void model(CommandSender sender, @Ids("npc") String name, @Ids("npc-model") String model) {
+        String chosen = model.equalsIgnoreCase("none") ? "" : model.trim();
+        property(sender, name, "model", chosen.isEmpty() ? "none" : chosen,
+                current -> current.withModel(current.model().withName(chosen)));
+    }
+
     @Subcommand("<name> pose")
     public void pose(CommandSender sender, @Ids("npc") String name, NpcPose pose) {
         property(sender, name, "pose", pose.name().toLowerCase(Locale.ROOT), current -> current.withPose(pose));

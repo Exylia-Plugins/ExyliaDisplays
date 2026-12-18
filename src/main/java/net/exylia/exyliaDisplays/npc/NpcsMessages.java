@@ -200,6 +200,7 @@ public record NpcsMessages(
                         " {warning}rename <new> {letters_black}· {warning}clone <new> {letters_black}· {warning}enable {letters_black}· {warning}disable {letters_black}· {warning}delete",
                         " {warning}undo {letters_black}» {letters}take back the last change",
                         " {warning}skin <player|placeholder|@mirror|@none> [fallback] {letters_black}· {warning}texture <value> [signature]",
+                        " {warning}model <name|none> {letters_black}» {letters}draw a Blockbench model instead of the player",
                         " {warning}pose {letters_black}· {warning}scale {letters_black}· {warning}glow <#RRGGBB|none> {letters_black}· {warning}look <mode> [range]",
                         " {warning}equip <slot|clear> [item] {letters_black}» {letters}that item, or the one in your hand {letters_black}· {warning}equipment",
                         " {warning}label set|add <text> {letters_black}· {warning}label remove <n> {letters_black}· {warning}label clear {letters_black}· {warning}label height",

@@ -9,6 +9,13 @@ import net.exylia.lib.hologram.HologramConfig;
 import net.exylia.lib.hologram.Holograms;
 import net.exylia.lib.interaction.Click;
 import net.exylia.lib.interaction.Interactions;
+import net.exylia.lib.client.Clients;
+import net.exylia.lib.model.Model;
+import net.exylia.lib.model.ModelOptions;
+import net.exylia.lib.model.Models;
+import net.exylia.lib.model.PlacedModel;
+import net.exylia.lib.model.PluginModels;
+import net.exylia.lib.npc.NpcLook;
 import net.exylia.lib.npc.NpcSpec;
 import net.exylia.lib.npc.Npcs;
 import net.exylia.lib.npc.PlacedNpc;
@@ -50,6 +57,8 @@ public final class NpcRenderer implements Listener {
     private final ExyliaDisplays core;
     private final Plugin plugin;
     private final PluginNpcs npcs;
+    /** Models drawn instead of a player body, from plugins/ExyliaDisplays/models. */
+    private final PluginModels models;
     /** Lays a live adjustment over what the file says; see {@link NpcAdjust#preview}. */
     private final BiFunction<String, StoredNpc, StoredNpc> overlay;
     /** What each NPC in the world was last drawn from. */
@@ -74,6 +83,11 @@ public final class NpcRenderer implements Listener {
         this.overlay = overlay;
         this.plugin = core.getPlugin();
         this.npcs = Npcs.of(plugin);
+        this.models = Models.of(plugin);
+        StoredNpc.modelHeights(name -> {
+            Model model = models.model(name);
+            return model == null ? -1 : model.height();
+        });
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         this.skins = core.getTasks().runTimer(20L, 20L, this::readSkins);
     }
@@ -109,13 +123,16 @@ public final class NpcRenderer implements Listener {
         if (before != null && live.isPresent()) {
             if (!before.location().equals(npc.location())) live.get().moveTo(at);
             if (!npc.looksLike(before)) live.get().update(spec(name, npc));
-            if (!before.permission().equals(npc.permission())) live.get().visibleIf(seenBy(npc));
+            if (!before.permission().equals(npc.permission()) || before.model().isSet() != npc.model().isSet()) {
+                live.get().visibleIf(bodySeenBy(npc));
+            }
         } else {
             PlacedNpc placed = npcs.place(name, spec(name, npc), at);
-            placed.visibleIf(seenBy(npc));
+            placed.visibleIf(bodySeenBy(npc));
             placed.onClick((player, click) -> clicked(name, player, click));
             if (paused.contains(name)) placed.pause();
         }
+        model(name, npc, at);
         if (before == null || !before.interactions().equals(npc.interactions())) {
             gates.put(name, gate(name, npc));
         }
@@ -139,6 +156,7 @@ public final class NpcRenderer implements Listener {
         wearing.clear();
         unread.clear();
         npcs.allPlaced().forEach(PlacedNpc::remove);
+        models.allPlaced().forEach(PlacedModel::remove);
         Holograms.all(plugin).stream()
                 .filter(hologram -> hologram.id().startsWith(LABEL) || hologram.id().startsWith(NpcTokens.BUBBLE))
                 .forEach(Hologram::remove);
@@ -174,6 +192,7 @@ public final class NpcRenderer implements Listener {
             if (pause) placed.pause();
             else placed.resume();
         });
+        models.placed(name).ifPresent(placed -> placed.paused(pause));
     }
 
     public boolean isPaused(String name) {
@@ -187,7 +206,8 @@ public final class NpcRenderer implements Listener {
 
     /** How many players see it now. */
     public int viewers(String name) {
-        return live(name).map(PlacedNpc::viewerCount).orElse(0);
+        return live(name).map(PlacedNpc::viewerCount).orElse(0)
+                + models.placed(name).map(PlacedModel::viewerCount).orElse(0);
     }
 
     // ------------------------------------------------------------------
@@ -238,7 +258,8 @@ public final class NpcRenderer implements Listener {
     public void turnTo(String name, Player player) {
         StoredNpc npc = shown.get(name);
         PlacedNpc live = live(name).orElse(null);
-        if (npc == null || live == null) return;
+        // A model already turns its head to each viewer; turning its body would turn it for everybody.
+        if (npc == null || live == null || drawsModel(npc)) return;
         Location eyes = player.getLocation();
         Location facing = npc.location().facing(eyes.getX(), eyes.getZ()).toLocation();
         if (facing == null) return;
@@ -307,6 +328,49 @@ public final class NpcRenderer implements Listener {
                 .ifPresent(hologram -> holograms.renderer().apply(linked, hologram));
     }
 
+    // ------------------------------------------------------------------
+    // A model instead of the player body
+    // ------------------------------------------------------------------
+
+    /** Whether Java players see its model rather than the player body. */
+    private boolean drawsModel(StoredNpc npc) {
+        return npc.model().isSet() && models.isSupported();
+    }
+
+    /**
+     * Places, changes or takes away the model drawn for Java players. The player body stays
+     * placed for Bedrock players, whose client draws no models.
+     */
+    private void model(String name, StoredNpc npc, Location at) {
+        if (!drawsModel(npc)) {
+            models.unplace(name);
+            return;
+        }
+        ModelOptions options = ModelOptions.DEFAULT.withScale(npc.scale()).withViewRange(npc.viewDistance())
+                .withLookAt(npc.look().mode() != NpcLook.FIXED);
+        Optional<PlacedModel> live = models.placed(name).filter(placed -> !placed.removed());
+        PlacedModel placed;
+        if (live.isPresent()) {
+            placed = live.get();
+            if (!placed.location().equals(at)) placed.moveTo(at);
+            placed.update(npc.model().name(), options);
+        } else {
+            placed = models.place(name, npc.model().name(), at, options,
+                    npc.model().reactions(npc.animations()));
+            placed.onClick((player, left) -> clicked(name, player, Click.of(left, player.isSneaking())));
+            placed.paused(paused.contains(name));
+        }
+        placed.reactions(npc.model().reactions(npc.animations()));
+        placed.glow(npc.glowRgb());
+        placed.visibleIf(seenBy(npc));
+    }
+
+    /** Who sees the player body: everybody, or only Bedrock players while a model stands in for it. */
+    private Predicate<Player> bodySeenBy(StoredNpc npc) {
+        Predicate<Player> allowed = seenBy(npc);
+        return drawsModel(npc) ? player -> Clients.isBedrock(player) && allowed.test(player) : allowed;
+    }
+
     private static Predicate<Player> seenBy(StoredNpc npc) {
         String permission = npc.permission();
         return permission.isBlank() ? player -> true : player -> player.hasPermission(permission);
@@ -314,6 +378,7 @@ public final class NpcRenderer implements Listener {
 
     private void hide(String name) {
         npcs.unplace(name);
+        models.unplace(name);
         Holograms.remove(plugin, LABEL + name);
         shown.remove(name);
         gates.remove(name);

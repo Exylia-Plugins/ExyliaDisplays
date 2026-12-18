@@ -89,6 +89,11 @@ public final class ExyliaDisplays {
                 .ids("npc", () -> new net.exylia.exyliaDisplays.npc.NpcCommand.Names().suggest(List.of(), null))
                 .ids("npc-group", () -> new net.exylia.exyliaDisplays.npc.NpcAdminCommand.Groups().suggest(List.of(), null))
                 .ids("npc-animation", () -> new net.exylia.exyliaDisplays.npc.NpcAdminCommand.GroupAnimations().suggest(List.of(), null))
+                .ids("npc-model", () -> {
+                    List<String> names = new java.util.ArrayList<>(net.exylia.lib.model.Models.of(plugin).names());
+                    names.add("none");
+                    return names;
+                })
                 .ids("npc-animation-file", () -> new net.exylia.exyliaDisplays.npc.NpcAdminCommand.AnimationFiles().suggest(List.of(), null))
                 .ids("hologram", () -> new net.exylia.exyliaDisplays.hologram.HologramCommand.Names().suggest(List.of(), null))
                 .ids("hologram-template", () -> net.exylia.exyliaDisplays.hologram.HologramModule.get() == null

@@ -4,6 +4,7 @@ import net.exylia.exyliaDisplays.common.store.Place;
 import net.exylia.lib.config.Comment;
 import net.exylia.lib.config.Time;
 import net.exylia.lib.item.Items;
+import net.exylia.lib.model.ModelReactions;
 import net.exylia.lib.npc.NpcAnimations;
 import net.exylia.lib.npc.NpcLook;
 import net.exylia.lib.npc.NpcPose;
@@ -17,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.ToDoubleFunction;
 import java.util.regex.Pattern;
 
 /**
@@ -41,6 +43,7 @@ import java.util.regex.Pattern;
  * @param interactions   what clicking it does
  * @param sitting        whether it sits on an invisible seat
  * @param animations     the gestures it plays on a click, on its own, or to greet a player
+ * @param model          a Blockbench model drawn instead of the player body, and how it reacts
  */
 public record StoredNpc(
         @Comment("Set to false to keep it in this file without showing it.")
@@ -94,16 +97,32 @@ public record StoredNpc(
         @Comment("idle-continuous: true loops an idle performance for as long as anyone is near (write it as a loop).")
         @Comment("idle-group: NPCs with the same group keep their idles in step; /npcadmin group plays one on all.")
         @Comment("/npc <name> animation <trigger> <text> sets one; /npc <name> play <animation> tries it.")
-        NpcAnimations animations) {
+        NpcAnimations animations,
+
+        @Comment("A Blockbench model drawn instead of the player body: name is a .bbmodel in plugins/ExyliaDisplays/models.")
+        @Comment("Empty name for a player body. Bedrock players, whose client draws no models, keep seeing the player.")
+        @Comment("hover: it grows, outlines and plays a sound while a player looks at it (range 0 turns it off).")
+        @Comment("on-hover, on-greet and on-click are animations of the model; on-greet uses animations.greet-range.")
+        ModelLook model) {
 
     /** Slot names as the file writes them, in the order screens show them. */
     public static final List<String> SLOTS = List.of("head", "chest", "legs", "feet", "hand", "off_hand");
+
+    /**
+     * How tall each model is at scale 1, by name; -1 for one not read. Set by the renderer, which
+     * reads the models folder; labels stand on a model's top as they do on a player's head.
+     */
+    private static volatile ToDoubleFunction<String> modelHeights = name -> -1;
+
+    static void modelHeights(ToDoubleFunction<String> heights) {
+        modelHeights = heights;
+    }
 
     private static final Pattern HEX = Pattern.compile("#?[0-9a-fA-F]{6}");
 
     public StoredNpc() {
         this(true, new Place(), new Skin(), NpcPose.STANDING, 1.0, "", Map.of(), new Look(), 48.0, "",
-                new Label(), "", new Interactions(), false, new NpcAnimations());
+                new Label(), "", new Interactions(), false, new NpcAnimations(), new ModelLook());
     }
 
     public StoredNpc {
@@ -120,6 +139,7 @@ public record StoredNpc(
         if (linkedHologram == null) linkedHologram = "";
         if (interactions == null) interactions = new Interactions();
         if (animations == null) animations = new NpcAnimations();
+        if (model == null) model = new ModelLook();
     }
 
     // ------------------------------------------------------------------
@@ -360,6 +380,85 @@ public record StoredNpc(
         }
     }
 
+    /**
+     * A Blockbench model drawn in place of the player body, and how it answers players.
+     *
+     * @param name       the model's file name without {@code .bbmodel}; empty for a player body
+     * @param hover      what looking at it does
+     * @param onHover    the model's animation as a player starts looking at it
+     * @param onGreet    the model's animation for a player who walks up
+     * @param onClick    the model's animation for the player who clicks it
+     * @param clickSound what the clicker hears, as {@code SOUND|volume|pitch}
+     */
+    public record ModelLook(
+            String name,
+            Hover hover,
+            String onHover,
+            String onGreet,
+            String onClick,
+            @Comment("What the clicker hears, as SOUND|volume|pitch. Empty for none.")
+            String clickSound) {
+
+        public ModelLook() {
+            this("", new Hover(), "notice", "greet", "click", "");
+        }
+
+        public ModelLook {
+            name = name == null ? "" : name.trim();
+            if (hover == null) hover = new Hover();
+            if (onHover == null) onHover = "";
+            if (onGreet == null) onGreet = "";
+            if (onClick == null) onClick = "";
+            if (clickSound == null) clickSound = "";
+        }
+
+        /** Whether a model is drawn instead of the player body. */
+        public boolean isSet() {
+            return !name.isEmpty();
+        }
+
+        public ModelLook withName(String value) {
+            return new ModelLook(value, hover, onHover, onGreet, onClick, clickSound);
+        }
+
+        /** What the library does with it, greeting as the NPC's animations say. */
+        public ModelReactions reactions(NpcAnimations greeting) {
+            return new ModelReactions(hover.range(), hover.scale(), isColour(hover.glow())
+                    ? Integer.parseInt(hover.glow().trim().replace("#", ""), 16) : -1, hover.sound(), onHover,
+                    greeting.greetRange(), greeting.greetCooldown(), onGreet, onClick, clickSound);
+        }
+    }
+
+    /**
+     * What looking at a model does.
+     *
+     * @param range how far a player may look at it from; 0 for no hover
+     * @param scale how much it grows
+     * @param glow  its outline while looked at, as {@code #RRGGBB}; empty for none
+     * @param sound what the looker hears
+     */
+    public record Hover(
+            @Comment("How far a player may look at it from, in blocks. 0 turns the hover off.")
+            double range,
+            @Comment("How much it grows while looked at: 1.15 is 15% bigger.")
+            double scale,
+            @Comment("Its outline while looked at, such as '#ffd700'. Empty for none.")
+            String glow,
+            @Comment("What the looker hears, as SOUND|volume|pitch. Empty for none.")
+            String sound) {
+
+        public Hover() {
+            this(8.0, 1.15, "", "ITEM_ARMOR_EQUIP_DIAMOND|0.8|1.2");
+        }
+
+        public Hover {
+            range = Math.clamp(range, 0.0, 64.0);
+            scale = scale <= 0 ? 1.15 : Math.clamp(scale, 0.1, 4.0);
+            if (glow == null) glow = "";
+            if (sound == null) sound = "";
+        }
+    }
+
     // ------------------------------------------------------------------
     // What ExyliaLib draws
     // ------------------------------------------------------------------
@@ -397,7 +496,7 @@ public record StoredNpc(
         return other != null && skin.equals(other.skin) && pose == other.pose && scale == other.scale
                 && glow.equals(other.glow) && equipment.equals(other.equipment) && look.equals(other.look)
                 && viewDistance == other.viewDistance && sitting == other.sitting
-                && animations.equals(other.animations);
+                && animations.equals(other.animations) && model.equals(other.model);
     }
 
     /** The outline as {@code 0xRRGGBB}, or -1 for none or a colour that cannot be read. */
@@ -415,6 +514,8 @@ public record StoredNpc(
      * scale. Labels, linked holograms and speech bubbles all stand on it.
      */
     public double headHeight() {
+        double modelled = model.isSet() ? modelHeights.applyAsDouble(model.name()) : -1;
+        if (modelled > 0) return modelled * scale;
         double standing = switch (pose) {
             case STANDING -> 1.8;
             case SNEAKING -> 1.5;
@@ -459,64 +560,68 @@ public record StoredNpc(
     // Withers
     // ------------------------------------------------------------------
 
+    public StoredNpc withModel(ModelLook value) {
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations, value);
+    }
+
     public StoredNpc withEnabled(boolean value) {
-        return new StoredNpc(value, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(value, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withLocation(Place value) {
-        return new StoredNpc(enabled, value, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, value, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withSkin(Skin value) {
-        return new StoredNpc(enabled, location, value, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, value, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withPose(NpcPose value) {
-        return new StoredNpc(enabled, location, skin, value, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, skin, value, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withScale(double value) {
-        return new StoredNpc(enabled, location, skin, pose, value, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, skin, pose, value, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withGlow(String value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, value, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, skin, pose, scale, value, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withEquipment(Map<String, String> value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, glow, value, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, value, look, viewDistance, permission, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withLook(Look value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, value, viewDistance, permission, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, value, viewDistance, permission, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withViewDistance(double value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, value, permission, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, value, permission, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withPermission(String value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, value, label, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, value, label, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withLabel(Label value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, value, linkedHologram, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, value, linkedHologram, interactions, sitting, animations, model);
     }
 
     public StoredNpc withLinkedHologram(String value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, value, interactions, sitting, animations);
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, value, interactions, sitting, animations, model);
     }
 
     public StoredNpc withSitting(boolean value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, value, animations);
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, value, animations, model);
     }
 
     public StoredNpc withAnimations(NpcAnimations value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, value);
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, interactions, sitting, value, model);
     }
 
     public StoredNpc withInteractions(Interactions value) {
-        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, value, sitting, animations);
+        return new StoredNpc(enabled, location, skin, pose, scale, glow, equipment, look, viewDistance, permission, label, linkedHologram, value, sitting, animations, model);
     }
 
     // ------------------------------------------------------------------

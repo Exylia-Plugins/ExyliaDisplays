@@ -11,6 +11,7 @@ import org.bukkit.plugin.Plugin;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import net.exylia.lib.model.ModelReactions;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
@@ -103,6 +104,31 @@ class NpcConfigFilesTest {
         // An edit of one trigger keeps the perform range.
         assertEquals(12.5, read.withAnimation("idle", "nod").animations().performRange());
         assertTrue(written.contains("idle-continuous: false"), written);
+    }
+
+    @Test
+    @DisplayName("a model NPC is written to npcs.yml and read back, and a file without one keeps the player body")
+    void modelRoundTrip() throws IOException {
+        ConfigFile<NpcFile> file = Configs.define(plugin(), "npcs", NpcFile.class).load();
+        StoredNpc knight = new StoredNpc().withLocation(new Place("lobby", 0.5, 64, -3.5, 180, 0))
+                .withModel(new StoredNpc.ModelLook("practice", new StoredNpc.Hover(6, 1.2, "#ffd700", ""),
+                        "notice", "greet", "join", "ENTITY_PLAYER_ATTACK_CRIT|0.8|1.1"));
+        file.update(current -> new NpcFile(Map.of("knight", knight, "bob", new StoredNpc())));
+
+        String written = Files.readString(folder.resolve("npcs.yml"));
+        assertTrue(written.contains("name: practice"), written);
+        assertTrue(written.contains("on-click: join"), written);
+
+        Configs.releaseAll();
+        Map<String, StoredNpc> read = Configs.define(plugin(), "npcs", NpcFile.class).load().get().npcs();
+        assertEquals(knight, read.get("knight"));
+        assertTrue(read.get("knight").model().isSet());
+        assertFalse(read.get("bob").model().isSet());
+        ModelReactions reactions = read.get("knight").model().reactions(read.get("knight").animations());
+        assertEquals(0xffd700, reactions.hoverGlow());
+        assertEquals(1.2, reactions.hoverScale());
+        assertEquals("join", reactions.clickAnimation());
+        assertEquals(4.0, reactions.greetRange());
     }
 
     @Test
