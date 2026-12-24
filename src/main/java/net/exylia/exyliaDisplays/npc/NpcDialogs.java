@@ -8,6 +8,7 @@ import net.exylia.lib.effect.Ticks;
 import net.exylia.lib.input.FormField;
 import net.exylia.lib.input.FormKey;
 import net.exylia.lib.item.Source;
+import net.exylia.lib.model.Models;
 import net.exylia.lib.npc.NpcAnimation;
 import net.exylia.lib.npc.NpcAnimations;
 import net.exylia.lib.npc.NpcLook;
@@ -349,6 +350,14 @@ public final class NpcDialogs {
                         values.getBoolean(IDLE_CONTINUOUS), java.util.Objects.requireNonNullElse(StoredNpc.group(values.getOr(GROUP, "")), "")));
             }, back);
         });
+    }
+
+    /** Hands the server a library model's Blockbench project to change; from then on its own file is the one drawn. */
+    public static void exportModel(Player player, String name, String model) {
+        boolean copied = Models.of(plugin().getPlugin()).export(model);
+        NpcsMessages.ModelPicker words = messages().models();
+        plugin().getMessages().send(player, copied ? words.exported() : words.exportedAlready(),
+                Values.of().putText("model", model));
     }
 
     /**

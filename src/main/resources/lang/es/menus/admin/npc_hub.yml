@@ -34,7 +34,7 @@ items:
 
   appearance:
     slot: 11
-    material: ARMOR_STAND
+    material: PLAYER_HEAD
     name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Apariencia</gradient>"
     lore:
       - "{letters_black}Ajuste del NPC"
@@ -55,8 +55,29 @@ items:
       - "left: exyliadisplays:npc_appearance"
       - "right: exyliadisplays:npc_appearance_body"
 
-  equipment:
+  model:
     slot: 12
+    material: ARMOR_STAND
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Modelo</gradient>"
+    lore:
+      - "{letters_black}Ajuste del NPC"
+      - ""
+      - "{primary}✎ Información"
+      - " {letters}Lo dibuja como monstruo,"
+      - " {letters}animal, objeto o tu propio"
+      - " {letters}modelo de {highlight}Blockbench{letters},"
+      - " {letters}sin paquete de recursos."
+      - ""
+      - "{primary}✦ Estado"
+      - "  {letters_black}· {info}{icon:tag} {letters}Dibujado como{letters_black}: %model%"
+      - ""
+      - "{primary}{icon:click} Clic para abrir"
+      - "{letters_black}Modelos listos y los tuyos."
+    actions:
+      - "exyliadisplays:npc_open_models"
+
+  equipment:
+    slot: 13
     material: DIAMOND_CHESTPLATE
     name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Equipamiento</gradient>"
     lore:

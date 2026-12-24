@@ -23,6 +23,7 @@ Built on [ExyliaLib](https://github.com/DiGround-s/ExyliaLib): everything is pac
 | **Readable from afar** | `distance-scale` grows a hologram with each viewer's distance; `<autoscale>` does it for one line |
 | **Presets and templates** | One click puts several tags on a line (title, badge, ticker, live, glitch, far, button...); eight ready-made templates (welcome, kiosk, status, showcase, landmark, vault, event, signpost) use every tag and setting between them |
 | **NPCs that move** | Animations on left and right click, an idle one every few seconds, and a greeting for whoever walks up; NPCs can sit |
+| **NPCs that are not players** | Draw an NPC as a boss, a monster, an animal, a street lamp or your own Blockbench model, animated, with no resource pack: 65 ready models come with ExyliaLib, picked from the **MODEL** card. It grows when looked at and answers a greeting and a click |
 | **Lines for some players** | `<range:8>`, `<perm:vip>`, `<if:"%player_level% >= 10">`: the stack re-lays itself out for each viewer |
 | **Three ways to edit** | Screens and dialogs, `/holo` and `/npc` commands, or `holograms.yml` and `npcs.yml`, which are applied as soon as you save them |
 | **Imports** | DecentHolograms, HolographicDisplays, FancyHolograms, Citizens, FancyNpcs and ZNPCsPlus, pages and heads included. Their files are read and never changed. Import NPCs before holograms so a FancyHolograms hologram linked to an NPC stays linked |
@@ -57,6 +58,7 @@ ExyliaLib checks this plugin's GitHub releases and announces a new version in th
 
 **An NPC:** `/npcadmin create guide Notch`, or open `/npcadmin` and click **CREATE NPC** to start from a preset. The presets are a greeter that waves at whoever walks up, a sitting bartender, an armoured guard that watches the nearest player, a merchant, a server portal and a mirror. Its editor has cards for:
 - appearance: skin, pose, scale, glow;
+- model: a ready model or your own instead of the player body;
 - equipment: wear the item in your hand;
 - label: the hologram above its head;
 - interactions;
@@ -318,6 +320,23 @@ holograms:
 
 A refused click runs nothing, plays no sound and shows no press. Both are set from the
 **CLICK ACTIONS** window too.
+
+## NPC models
+
+`/npc <name> model <model>`, or the **MODEL** card of its editor, draws an NPC as a 3D model instead of a player.
+No resource pack is needed.
+
+- **65 models are ready to use**: 12 bosses, 21 monsters, 5 characters, 6 animals and 21 props (market stall,
+  street lamp, spell altar, gondola...). They come inside ExyliaLib; the picker filters them by kind.
+- **Your own**: save a Blockbench project as `plugins/ExyliaDisplays/models/<name>.bbmodel` and it is in the picker.
+  Name its animations `idle`, `notice` (looked at), `greet` (a player walks up) and `click`.
+- **Change a ready one**: right-click it in the picker to copy its project into that folder. Your file is the one drawn
+  from then on.
+- `/npc <name> model none` goes back to the player body. Bedrock players always see the player body.
+- The hover, its size and glow, and which animations it plays are the `model` section of the NPC in `npcs.yml`.
+
+The models are the work of their authors under CC0, CC-BY, MIT and Apache-2.0 licences, credited in ExyliaLib's
+[CREDITS.md](https://github.com/DiGround-s/ExyliaLib/blob/main/src/main/resources/model-library/CREDITS.md).
 
 ## NPC animations
 

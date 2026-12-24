@@ -1,0 +1,127 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# The Blockbench models one NPC can be drawn as: the server's own, from
+# plugins/ExyliaDisplays/models, and the ones ExyliaLib ships with.
+
+title: "{primary}&lMODELE {letters_black}» {highlight}%npc_name% {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Brak kolejnych modeli"
+    lore:
+      - "{letters_black}Zapisz projekt Blockbench w"
+      - "{letters_black}{highlight}plugins/ExyliaDisplays/models{letters_black}."
+    hide_tooltip: false
+
+pagination:
+  slots: '0-35'
+
+  item_template:
+    material: "%model_icon%"
+    glow: "%model_glow%"
+    name: "{letters}Model {letters_black}▸ <gradient:{info}:{info_light}>%model_name%</gradient>"
+    lore:
+      - "{letters_black}%model_kind%"
+      - ""
+      - "{info}✦ Informacje"
+      - "  {letters_black}· {info}{icon:iron} {letters}Sześciany{letters_black}: {info}%model_cubes%"
+      - "  {letters_black}· {info}{icon:spark} {letters}Animacje{letters_black}: {info}%model_animations%"
+      - "  {letters_black}· {info}{icon:quill} {letters}Autor{letters_black}: {info}%model_author%"
+      - ""
+      - "%model_click%"
+    actions:
+      - "left: exyliadisplays:npc_model_pick"
+      - "right: exyliadisplays:npc_model_export"
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0='
+      name: "{letters}Strona {letters_black}▸ <gradient:{error}:{error_light}>← Poprzednia</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'previous_page'
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0='
+      name: "{letters}Strona {letters_black}▸ <gradient:{success}:{success_light}>Następna →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'next_page'
+
+items:
+  body:
+    slot: 45
+    material: PLAYER_HEAD
+    name: "{letters}Model {letters_black}▸ <gradient:{warning}:{warning_light}>Ciało gracza</gradient>"
+    lore:
+      - "{letters_black}Ustawienie NPC"
+      - ""
+      - "{warning}✎ Informacje"
+      - " {letters}Rysuje go znów jako gracza,"
+      - " {letters}z jego skórką, pozą"
+      - " {letters}i ekwipunkiem."
+      - ""
+      - "{warning}✦ Status"
+      - "  {letters_black}· {info}{icon:tag} {letters}Rysowany jako{letters_black}: %model%"
+      - ""
+      - "{warning}{icon:click} Kliknij: ciało gracza"
+    actions:
+      - "exyliadisplays:npc_model_none"
+
+  filter:
+    slot: 46
+    material: HOPPER
+    name: "{letters}Modele {letters_black}▸ <gradient:{info}:{info_light}>Filtr</gradient>"
+    lore:
+      - "{letters_black}Filtr listy"
+      - ""
+      - "{info}✦ Status"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Pokazuje{letters_black}: {info}%model_filter%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Modele{letters_black}: {info}%model_count%"
+      - ""
+      - "{info}{icon:click} LPM {letters_black}· {letters}następny rodzaj"
+      - "{info}{icon:right_click} PPM {letters_black}· {letters}poprzedni rodzaj"
+    actions:
+      - "left: exyliadisplays:npc_model_next"
+      - "right: exyliadisplays:npc_model_previous"
+
+  back:
+    slot: 49
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>NPC</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliadisplays:npc_open_hub"
+
+  info:
+    slot: 53
+    material: BOOK
+    name: "<gradient:{primary}:{secondary_light}>Twoje własne modele</gradient>"
+    lore:
+      - "{letters_black}Przegląd"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Zapisz projekt Blockbench"
+      - " {letters}w folderze"
+      - " {letters}{highlight}plugins/ExyliaDisplays/models"
+      - " {letters}{letters}a pojawi się tutaj. Nazwij"
+      - " {letters}{letters}animacje {highlight}idle{letters}, {highlight}notice{letters},"
+      - " {letters}{highlight}greet {letters}i {highlight}click{letters}. Bez"
+      - " {letters}{letters}paczki zasobów."
+      - ""
+      - "{primary}✎ Bedrock"
+      - " {letters}Gracze Bedrock widzą"
+      - " {letters}zamiast tego ciało gracza."

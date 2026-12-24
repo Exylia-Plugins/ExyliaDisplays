@@ -34,7 +34,7 @@ items:
 
   appearance:
     slot: 11
-    material: ARMOR_STAND
+    material: PLAYER_HEAD
     name: "{letters}PNJ {letters_black}▸ <gradient:{primary}:{secondary_light}>Apparence</gradient>"
     lore:
       - "{letters_black}Réglage du PNJ"
@@ -55,8 +55,29 @@ items:
       - "left: exyliadisplays:npc_appearance"
       - "right: exyliadisplays:npc_appearance_body"
 
-  equipment:
+  model:
     slot: 12
+    material: ARMOR_STAND
+    name: "{letters}PNJ {letters_black}▸ <gradient:{primary}:{secondary_light}>Modèle</gradient>"
+    lore:
+      - "{letters_black}Réglage du PNJ"
+      - ""
+      - "{primary}✎ Information"
+      - " {letters}Affiche un monstre, un"
+      - " {letters}animal, un objet ou ton"
+      - " {letters}modèle {highlight}Blockbench{letters},"
+      - " {letters}sans resource pack."
+      - ""
+      - "{primary}✦ Statut"
+      - "  {letters_black}· {info}{icon:tag} {letters}Affiché comme{letters_black}: %model%"
+      - ""
+      - "{primary}{icon:click} Clic pour ouvrir"
+      - "{letters_black}Modèles prêts et les tiens."
+    actions:
+      - "exyliadisplays:npc_open_models"
+
+  equipment:
+    slot: 13
     material: DIAMOND_CHESTPLATE
     name: "{letters}PNJ {letters_black}▸ <gradient:{primary}:{secondary_light}>Équipement</gradient>"
     lore:

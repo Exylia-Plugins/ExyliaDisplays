@@ -127,4 +127,13 @@ class StoredNpcTest {
         assertEquals(-1, NpcDialogs.cooldown("soon"));
         assertEquals(List.of("a", "", "b"), NpcDialogs.lines("a\n\nb\n\n"));
     }
+
+    @Test
+    @DisplayName("the model picker's filter goes through every kind and round again")
+    void modelFilter() {
+        assertEquals(NpcViews.OWN_MODELS, NpcViews.modelFilter(NpcViews.ALL_MODELS, 1));
+        assertEquals("PROP", NpcViews.modelFilter(NpcViews.ALL_MODELS, -1));
+        assertEquals(NpcViews.ALL_MODELS, NpcViews.modelFilter("PROP", 1));
+        assertEquals(NpcViews.OWN_MODELS, NpcViews.modelFilter("gone", 1));
+    }
 }

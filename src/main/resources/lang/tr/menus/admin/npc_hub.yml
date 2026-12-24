@@ -34,7 +34,7 @@ items:
 
   appearance:
     slot: 11
-    material: ARMOR_STAND
+    material: PLAYER_HEAD
     name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Görünüm</gradient>"
     lore:
       - "{letters_black}NPC ayarı"
@@ -54,8 +54,29 @@ items:
       - "left: exyliadisplays:npc_appearance"
       - "right: exyliadisplays:npc_appearance_body"
 
-  equipment:
+  model:
     slot: 12
+    material: ARMOR_STAND
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Model</gradient>"
+    lore:
+      - "{letters_black}NPC ayarı"
+      - ""
+      - "{primary}✎ Bilgi"
+      - " {letters}Onu canavar, hayvan, eşya"
+      - " {letters}ya da kendi {highlight}Blockbench{letters}"
+      - " {letters}modelin olarak çizer,"
+      - " {letters}kaynak paketi gerekmez."
+      - ""
+      - "{primary}✦ Durum"
+      - "  {letters_black}· {info}{icon:tag} {letters}Görünüş{letters_black}: %model%"
+      - ""
+      - "{primary}{icon:click} Açmak için tıkla"
+      - "{letters_black}Hazır ve kendi modellerin."
+    actions:
+      - "exyliadisplays:npc_open_models"
+
+  equipment:
+    slot: 13
     material: DIAMOND_CHESTPLATE
     name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Ekipman</gradient>"
     lore:

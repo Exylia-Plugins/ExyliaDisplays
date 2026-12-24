@@ -232,8 +232,9 @@ public final class NpcCommand {
     }
 
     /**
-     * A Blockbench model of {@code plugins/ExyliaDisplays/models} drawn instead of the player body,
-     * or {@code none} for the player body again. Bedrock players keep seeing the player body.
+     * A Blockbench model drawn instead of the player body, from {@code plugins/ExyliaDisplays/models}
+     * or the ones ExyliaLib ships with, or {@code none} for the player body again. Bedrock players
+     * keep seeing the player body.
      */
     @Subcommand("<name> model")
     public void model(CommandSender sender, @Ids("npc") String name, @Ids("npc-model") String model) {

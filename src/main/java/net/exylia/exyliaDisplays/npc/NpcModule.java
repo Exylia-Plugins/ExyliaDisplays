@@ -28,6 +28,7 @@ public final class NpcModule implements DisplayModule {
     public static final String MENU_HUB = "menus/admin/npc_hub";
     public static final String MENU_EQUIPMENT = "menus/admin/npc_equipment";
     public static final String MENU_PERFORMANCES = "menus/admin/npc_performances";
+    public static final String MENU_MODELS = "menus/admin/npc_models";
 
     private static NpcModule instance;
 
@@ -50,7 +51,7 @@ public final class NpcModule implements DisplayModule {
 
     @Override
     public List<String> menus() {
-        return List.of(MENU_LIST, MENU_HUB, MENU_EQUIPMENT, MENU_PERFORMANCES);
+        return List.of(MENU_LIST, MENU_HUB, MENU_EQUIPMENT, MENU_PERFORMANCES, MENU_MODELS);
     }
 
     @Override

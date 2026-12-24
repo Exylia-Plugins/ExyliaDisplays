@@ -90,7 +90,7 @@ public final class ExyliaDisplays {
                 .ids("npc-group", () -> new net.exylia.exyliaDisplays.npc.NpcAdminCommand.Groups().suggest(List.of(), null))
                 .ids("npc-animation", () -> new net.exylia.exyliaDisplays.npc.NpcAdminCommand.GroupAnimations().suggest(List.of(), null))
                 .ids("npc-model", () -> {
-                    List<String> names = new java.util.ArrayList<>(net.exylia.lib.model.Models.of(plugin).names());
+                    List<String> names = new java.util.ArrayList<>(net.exylia.lib.model.Models.of(plugin).available());
                     names.add("none");
                     return names;
                 })

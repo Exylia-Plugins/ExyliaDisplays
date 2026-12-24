@@ -82,6 +82,18 @@ public final class NpcActions {
         performance("perform_pick", NpcDialogs::pickPerformance);
         // The same as /npc <name> play, said the same way; the picker stays open.
         performance("perform_try", (player, name, value) -> new NpcCommand().play(player, name, value));
+        hub("open_models", (player, name) -> NpcViews.openModels(player, name, NpcViews.ALL_MODELS));
+        performance("model_pick", (player, name, model) -> {
+            new NpcCommand().model(player, name, model);
+            NpcViews.openHub(player, name);
+        });
+        hub("model_none", (player, name) -> {
+            new NpcCommand().model(player, name, "none");
+            NpcViews.openHub(player, name);
+        });
+        performance("model_export", NpcDialogs::exportModel);
+        filter("model_next", 1);
+        filter("model_previous", -1);
         // Pause or resume, from the hub or the performance picker, which each come back.
         hub("pause_toggle", (player, name) -> {
             NpcCommand.paused(player, name, !NpcModule.get().renderer().isPaused(name));
@@ -192,7 +204,19 @@ public final class NpcActions {
         void run(Player player, String name, String performance);
     }
 
-    /** A row of the performance picker, which is the performance, on the screen of one NPC. */
+    /** The model picker's filter, one step on or back from the one on screen. */
+    private void filter(String id, int step) {
+        actions.registerSync(PREFIX + id, Permissions.NPCS, (ctx, args) -> {
+            String name = screenNpc(ctx);
+            if (name == null) return ActionResult.success();
+            String shown = ctx.get(UiKeys.SESSION)
+                    .flatMap(session -> session.context(NpcViews.MODEL_FILTER, String.class)).orElse(NpcViews.ALL_MODELS);
+            NpcViews.openModels(ctx.player(), name, NpcViews.modelFilter(shown, step));
+            return ActionResult.success();
+        });
+    }
+
+    /** A row of the performance or model picker, which is its value, on the screen of one NPC. */
     private void performance(String id, PerformanceAction action) {
         actions.registerSync(PREFIX + id, Permissions.NPCS, (ctx, args) -> {
             String name = screenNpc(ctx);

@@ -3,6 +3,9 @@ package net.exylia.exyliaDisplays.npc;
 import net.exylia.exyliaDisplays.ExyliaDisplays;
 import net.exylia.exyliaDisplays.hologram.HologramModule;
 import net.exylia.lib.hologram.HologramLine;
+import net.exylia.lib.model.ModelLibrary;
+import net.exylia.lib.model.Models;
+import net.exylia.lib.model.PluginModels;
 import net.exylia.lib.text.Values;
 import net.exylia.lib.ui.UiEntry;
 import org.bukkit.entity.Player;
@@ -11,6 +14,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.function.Supplier;
 
 /**
@@ -23,6 +27,10 @@ public final class NpcViews {
 
     /** The context key every screen about one NPC carries. */
     public static final String NAME = "npc_name";
+    /** The context key of the model picker's filter: {@link #ALL_MODELS}, {@link #OWN_MODELS} or a kind's name. */
+    static final String MODEL_FILTER = "model_filter_id";
+    static final String ALL_MODELS = "ALL";
+    static final String OWN_MODELS = "OWN";
 
     private NpcViews() {
         throw new AssertionError("No instances.");
@@ -105,6 +113,80 @@ public final class NpcViews {
         plugin().getMenus().show(player, NpcModule.MENU_PERFORMANCES, context, rows);
     }
 
+    /**
+     * The model picker: the server's own Blockbench models first, then the ones ExyliaLib ships
+     * with, narrowed to one kind. No library model is read to list it.
+     */
+    public static void openModels(Player player, String name, String filter) {
+        StoredNpc npc = NpcModule.get().store().get(name).orElse(null);
+        if (npc == null) {
+            openList(player);
+            return;
+        }
+        NpcsMessages.ModelPicker words = NpcsMessages.get().models();
+        PluginModels models = Models.of(plugin().getPlugin());
+        List<UiEntry> rows = new ArrayList<>();
+        if (filter.equals(ALL_MODELS) || filter.equals(OWN_MODELS)) {
+            new TreeMap<>(models.models()).forEach((id, model) -> rows.add(modelRow(npc, id)
+                    .with("model_icon", "PAINTING")
+                    .withFormatted("model_kind", words.own())
+                    .with("model_cubes", model.parts())
+                    .with("model_animations", model.animations().size())
+                    .withFormatted("model_author", words.yours())
+                    .withFormatted("model_click", words.useOwn())
+                    .build()));
+        }
+        var own = models.names();
+        for (ModelLibrary.Kind kind : ModelLibrary.Kind.values()) {
+            if (!filter.equals(ALL_MODELS) && !filter.equals(kind.name())) continue;
+            ModelLibrary.entries().stream()
+                    .filter(entry -> entry.kind() == kind && !own.contains(entry.name()))
+                    .forEach(entry -> rows.add(modelRow(npc, entry.name())
+                            .with("model_icon", entry.icon().name())
+                            .withFormatted("model_kind", words.kind(kind))
+                            .with("model_cubes", entry.cubes())
+                            .with("model_animations", entry.animations().size())
+                            .with("model_author", entry.author())
+                            .withFormatted("model_click", words.useLibrary())
+                            .build()));
+        }
+        Map<String, Object> context = context(name, npc);
+        context.put(MODEL_FILTER, filter);
+        context.put("model_filter", filterName(filter));
+        context.put("model_count", rows.size());
+        plugin().getMenus().show(player, NpcModule.MENU_MODELS, context, rows);
+    }
+
+    private static UiEntry.Builder modelRow(StoredNpc npc, String model) {
+        return UiEntry.of(model).with("model_name", model.replace('_', ' '))
+                .with("model_glow", String.valueOf(npc.model().name().equalsIgnoreCase(model)));
+    }
+
+    /** The filter one step after or before another, round and round. */
+    static String modelFilter(String shown, int step) {
+        List<String> order = new ArrayList<>(List.of(ALL_MODELS, OWN_MODELS));
+        for (ModelLibrary.Kind kind : ModelLibrary.Kind.values()) order.add(kind.name());
+        return order.get(Math.floorMod(Math.max(0, order.indexOf(shown)) + step, order.size()));
+    }
+
+    private static String filterName(String filter) {
+        NpcsMessages.ModelPicker words = NpcsMessages.get().models();
+        return switch (filter) {
+            case ALL_MODELS -> words.all();
+            case OWN_MODELS -> words.own();
+            default -> words.kind(ModelLibrary.Kind.valueOf(filter));
+        };
+    }
+
+    /** The model drawn instead of the player body, or the words for the player body. */
+    static String model(StoredNpc npc) {
+        NpcsMessages.ModelPicker words = NpcsMessages.get().models();
+        if (!npc.model().isSet()) return words.playerBody();
+        return Values.of().putText("model", npc.model().name())
+                .apply(Models.of(plugin().getPlugin()).available().contains(npc.model().name().toLowerCase(java.util.Locale.ROOT))
+                        ? words.worn() : words.missing());
+    }
+
     // ------------------------------------------------------------------
     // Values
     // ------------------------------------------------------------------
@@ -143,6 +225,7 @@ public final class NpcViews {
                 .put("xyz", xyz(npc))
                 .put("status", status(name, npc))
                 .put("skin", skin(npc))
+                .put("model", model(npc))
                 .put("pose", npc.pose().name())
                 .put("scale", number(npc.scale()))
                 .put("glow", glow(npc))

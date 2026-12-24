@@ -122,7 +122,10 @@ public record NpcsMessages(
         Animations animations,
 
         @Comment("Pause, stop and groups: /npc <name> pause|resume|stop|group, /npcadmin group|animations.")
-        Playback playback) {
+        Playback playback,
+
+        @Comment("The model picker, and the words for the model an NPC is drawn as.")
+        ModelPicker models) {
 
     public NpcsMessages {
         if (help == null) help = List.of();
@@ -132,6 +135,7 @@ public record NpcsMessages(
         if (adjust == null) adjust = new Adjust();
         if (animations == null) animations = new Animations();
         if (playback == null) playback = new Playback();
+        if (models == null) models = new ModelPicker();
     }
 
     private static final String OK = "[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.0]%prefix% ";
@@ -246,7 +250,8 @@ public record NpcsMessages(
 
                 new Adjust(),
                 new Animations(),
-                new Playback());
+                new Playback(),
+                new ModelPicker());
     }
 
     /**
@@ -537,6 +542,54 @@ public record NpcsMessages(
                     "{primary}&lPERFORMANCE {letters_black}» {highlight}%performance%",
                     "Play it",
                     "A sitting NPC never performs. It replaces what that trigger played.");
+        }
+    }
+
+    /**
+     * The model picker of an NPC, and what its hub says about the model it wears.
+     */
+    public record ModelPicker(
+            @Comment("What the picker is narrowed to, and what kind each row is.")
+            String all,
+            String own,
+            String boss,
+            String monster,
+            String character,
+            String animal,
+            String prop,
+            @Comment("Shown as the author of a model in plugins/ExyliaDisplays/models.")
+            String yours,
+            @Comment("The click lines of a row: a model of the server, and one that comes with ExyliaLib.")
+            String useOwn,
+            String useLibrary,
+            @Comment("The model on the hub: none, one that exists, and one whose file is gone. Placeholder: %model%.")
+            String playerBody,
+            String worn,
+            String missing,
+            @Comment("A library model copied into plugins/ExyliaDisplays/models. Placeholder: %model%.")
+            String exported,
+            String exportedAlready) {
+
+        public ModelPicker() {
+            this("All models", "Your own", "Boss", "Monster", "Character", "Animal", "Prop",
+                    "You",
+                    "{info}{icon:click} Click to use it<nl>{letters_black}The NPC is drawn as it right away.",
+                    "{info}{icon:click} Left-click {letters_black}· {letters}use it now<nl>"
+                            + "{info}{icon:right_click} Right-click {letters_black}· {letters}copy its file to edit",
+                    "{muted}Player body", "{info}%model%", "{error}%model% {letters_black}(missing)",
+                    OK + "{success}Copied {highlight}%model%{success}. {letters}Open {highlight}plugins/ExyliaDisplays/models/%model%.bbmodel {letters}in Blockbench: your file is the one drawn now.",
+                    NO + "{highlight}%model% {error}is already in {highlight}plugins/ExyliaDisplays/models{error}.");
+        }
+
+        /** The word for a library model's kind. */
+        String kind(net.exylia.lib.model.ModelLibrary.Kind kind) {
+            return switch (kind) {
+                case BOSS -> boss;
+                case MONSTER -> monster;
+                case CHARACTER -> character;
+                case ANIMAL -> animal;
+                case PROP -> prop;
+            };
         }
     }
 

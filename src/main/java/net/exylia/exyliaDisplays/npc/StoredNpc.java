@@ -99,7 +99,7 @@ public record StoredNpc(
         @Comment("/npc <name> animation <trigger> <text> sets one; /npc <name> play <animation> tries it.")
         NpcAnimations animations,
 
-        @Comment("A Blockbench model drawn instead of the player body: name is a .bbmodel in plugins/ExyliaDisplays/models.")
+        @Comment("A Blockbench model drawn instead of the player body: name is a .bbmodel in plugins/ExyliaDisplays/models, or a model of ExyliaLib's library.")
         @Comment("Empty name for a player body. Bedrock players, whose client draws no models, keep seeing the player.")
         @Comment("hover: it grows, outlines and plays a sound while a player looks at it (range 0 turns it off).")
         @Comment("on-hover, on-greet and on-click are animations of the model; on-greet uses animations.greet-range.")
