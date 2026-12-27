@@ -2,7 +2,7 @@
 #
 # Welche Teile des Plugins laufen. Änderungen gelten nach einem Neustart.
 
-title: "{primary}&lEINSTELLUNGEN {letters_black}» {highlight}Module"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Module"
 size: 27
 type: SIMPLE
 

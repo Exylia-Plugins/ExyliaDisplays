@@ -2,7 +2,7 @@
 #
 # When leaderboard periods start over. Everything else is in leaderboards.yml.
 
-title: "{primary}&lCONFIGURAÇÕES {letters_black}» {highlight}Rankings"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Rankings"
 size: 27
 type: SIMPLE
 

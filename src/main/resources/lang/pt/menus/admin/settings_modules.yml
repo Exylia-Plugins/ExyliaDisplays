@@ -2,7 +2,7 @@
 #
 # Which parts of the plugin run. Changes apply after a restart.
 
-title: "{primary}&lCONFIGURAÇÕES {letters_black}» {highlight}Módulos"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Módulos"
 size: 27
 type: SIMPLE
 

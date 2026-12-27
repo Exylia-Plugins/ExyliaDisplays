@@ -2,7 +2,7 @@
 #
 # Quali parti del plugin sono in esecuzione. Le modifiche si applicano dopo un riavvio.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Moduli"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Moduli"
 size: 27
 type: SIMPLE
 

@@ -2,7 +2,7 @@
 #
 # Når topplisteperiodene starter på nytt. Alt annet er i leaderboards.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Topplister"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Topplister"
 size: 27
 type: SIMPLE
 

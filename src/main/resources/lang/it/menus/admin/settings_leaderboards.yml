@@ -2,7 +2,7 @@
 #
 # Quando i periodi delle classifiche ricominciano. Tutto il resto è in leaderboards.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Classifiche"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Classifiche"
 size: 27
 type: SIMPLE
 

@@ -2,7 +2,7 @@
 #
 # NPC-innstillingene en admin justerer. Alt annet er i config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}NPC-er"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}NPC-er"
 size: 27
 type: SIMPLE
 

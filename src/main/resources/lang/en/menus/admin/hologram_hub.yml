@@ -14,7 +14,8 @@ filler:
 items:
   header:
     slot: 4
-    material: "%holo_toggle_icon%"
+    material: GLOW_ITEM_FRAME
+    glow: "%holo_on%"
     name: "<gradient:{primary}:{secondary_light}>%holo_name%</gradient>"
     lore:
       - "{letters_black}Hologram status"

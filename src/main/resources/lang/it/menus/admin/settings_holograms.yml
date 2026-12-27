@@ -2,7 +2,7 @@
 #
 # Le impostazioni degli ologrammi che un admin regola. Tutto il resto è in config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Ologrammi"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Ologrammi"
 size: 27
 type: SIMPLE
 

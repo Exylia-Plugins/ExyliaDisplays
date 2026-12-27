@@ -77,6 +77,7 @@ public final class HologramViews {
         Map<String, Object> context = new HashMap<>(values(name, hologram).map());
         context.put(NAME, name);
         context.put("holo_toggle_icon", hologram.enabled() ? "LIME_DYE" : "GRAY_DYE");
+        context.put("holo_on", String.valueOf(hologram.enabled()));
         context.put("holo_icon", icon(hologram));
         context.put("holo_preview", preview(hologram));
         context.put("holo_billboard", look.billboard());

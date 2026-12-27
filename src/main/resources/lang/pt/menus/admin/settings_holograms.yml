@@ -2,7 +2,7 @@
 #
 # The hologram settings an admin tunes. Everything else is in config.yml.
 
-title: "{primary}&lCONFIGURAÇÕES {letters_black}» {highlight}Hologramas"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Hologramas"
 size: 27
 type: SIMPLE
 

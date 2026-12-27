@@ -2,7 +2,7 @@
 #
 # Le impostazioni NPC che un admin regola. Tutto il resto è in config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}NPC"
+title: "{primary}&lCONFIG {letters_black}» {highlight}NPC"
 size: 27
 type: SIMPLE
 

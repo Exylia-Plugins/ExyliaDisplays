@@ -2,7 +2,7 @@
 #
 # Holograminnstillingene en admin justerer. Alt annet er i config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Hologrammer"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Hologrammer"
 size: 27
 type: SIMPLE
 

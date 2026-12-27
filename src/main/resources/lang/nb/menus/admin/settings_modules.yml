@@ -2,7 +2,7 @@
 #
 # Hvilke deler av pluginen som kjører. Endringer gjelder etter omstart.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Moduler"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Moduler"
 size: 27
 type: SIMPLE
 

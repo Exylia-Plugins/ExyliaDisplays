@@ -2,7 +2,7 @@
 #
 # The NPC settings an admin tunes. Everything else is in config.yml.
 
-title: "{primary}&lCONFIGURAÇÕES {letters_black}» {highlight}NPCs"
+title: "{primary}&lCONFIG {letters_black}» {highlight}NPCs"
 size: 27
 type: SIMPLE
 
