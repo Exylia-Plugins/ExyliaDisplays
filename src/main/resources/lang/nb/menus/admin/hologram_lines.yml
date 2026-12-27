@@ -1,0 +1,192 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Linjene i ett hologram, øverste først.
+
+title: "{primary}&lLINJER {letters_black}» {highlight}%holo_name% {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Ingen flere linjer"
+    lore:
+      - "{letters_black}Legg til tekst, ting, blokk eller hode under."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Første side"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Siste side →"
+
+pagination:
+  slots: '0-35'
+
+  item_template:
+    material: "%line_icon%"
+    name: "{letters}Linje {letters_black}▸ <gradient:{primary}:{secondary_light}>#%line_number%</gradient>"
+    lore:
+      - "{letters_black}Hologramlinje"
+      - ""
+      - "{primary}✎ Innhold"
+      - " {letters}%line_text%"
+      - ""
+      - "{primary}✦ Tagger"
+      - " {info}%line_tags%%line_style%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}rediger tekst"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}stil, bevegelse, synlighet"
+      - "{primary}{icon:click} Shift-venstreklikk {letters_black}· {letters}flytt opp"
+      - "{primary}{icon:right_click} Shift-høyreklikk {letters_black}· {letters}flytt ned"
+      - "{primary}{icon:click} F {letters_black}· {letters}dupliser"
+      - "{error}{icon:click} Q {letters_black}· {letters}fjern"
+      - "{letters_black}Du blir bedt om å bekrefte."
+    actions:
+      - "left: exyliadisplays:holo_line_text"
+      - "right: exyliadisplays:holo_line_style"
+      - "shift_left: exyliadisplays:holo_line_up"
+      - "shift_right: exyliadisplays:holo_line_down"
+      - "swap: exyliadisplays:holo_line_duplicate"
+      - "drop: exyliadisplays:holo_line_delete"
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0='
+      name: "{letters}Side {letters_black}▸ <gradient:{error}:{error_light}>← Forrige</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Side{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'previous_page'
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0='
+      name: "{letters}Side {letters_black}▸ <gradient:{success}:{success_light}>Neste →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Side{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'next_page'
+
+items:
+  add-text:
+    slot: 45
+    material: OAK_SIGN
+    name: "{letters}Linjer {letters_black}▸ <gradient:{success}:{success_light}>Legg til tekst</gradient>"
+    lore:
+      - "{letters_black}Ny linje"
+      - ""
+      - "{success}✎ Informasjon"
+      - " {letters}En ny linje nederst."
+      - ""
+      - "{success}{icon:click} Klikk for å skrive den"
+    actions:
+      - "exyliadisplays:holo_add_line"
+
+  add-item:
+    slot: 46
+    material: ITEM_FRAME
+    name: "{letters}Linjer {letters_black}▸ <gradient:{success}:{success_light}>Legg til gjenstand</gradient>"
+    lore:
+      - "{letters_black}Ny linje"
+      - ""
+      - "{success}✎ Informasjon"
+      - " {letters}En svevende gjenstand mot spilleren."
+      - ""
+      - "{success}{icon:click} Klikk for å velge"
+    actions:
+      - "exyliadisplays:holo_add_item"
+
+  add-block:
+    slot: 47
+    material: GRASS_BLOCK
+    name: "{letters}Linjer {letters_black}▸ <gradient:{success}:{success_light}>Legg til blokk</gradient>"
+    lore:
+      - "{letters_black}Ny linje"
+      - ""
+      - "{success}✎ Informasjon"
+      - " {letters}En svevende blokk; gi den {highlight}spin"
+      - " {letters}i stilen så den snurrer."
+      - ""
+      - "{success}{icon:click} Klikk for å velge"
+    actions:
+      - "exyliadisplays:holo_add_block"
+
+  add-head:
+    slot: 51
+    material: PLAYER_HEAD
+    name: "{letters}Linjer {letters_black}▸ <gradient:{success}:{success_light}>Legg til hode</gradient>"
+    lore:
+      - "{letters_black}Ny linje"
+      - ""
+      - "{success}✎ Informasjon"
+      - " {letters}Et spillerhode, via navn, UUID,"
+      - " {letters}tekstur eller skin-URL. Gjør det"
+      - " {letters}lite eller stort med {highlight}size{letters}."
+      - ""
+      - "{success}{icon:click} Klikk for å velge"
+    actions:
+      - "exyliadisplays:holo_add_head"
+
+  pages:
+    slot: 52
+    material: BOOK
+    name: "{letters}Linjer {letters_black}▸ <gradient:{primary}:{secondary_light}>Side</gradient> {letters_black}[{info}%holo_page%{letters_black}/{info}%holo_pages%{letters_black}]"
+    lore:
+      - "{letters_black}Hologramsider"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hver spiller ser én side"
+      - " {letters}om gangen; et {highlight}[PAGE]"
+      - " {highlight}next{letters}-klikk blar om."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:paper} {letters}Redigerer{letters_black}: {info}side %holo_page%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Blar om hver{letters_black}: {info}%holo_page_interval% ticks"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}neste side"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}forrige side"
+      - "{primary}{icon:click} Shift-venstreklikk {letters_black}· {letters}legg til side"
+      - "{primary}{icon:right_click} Shift-høyreklikk {letters_black}· {letters}sidens klikkhandlinger"
+      - "{error}{icon:click} Q {letters_black}· {letters}fjern denne siden"
+      - "{letters_black}Du blir bedt om å bekrefte."
+    actions:
+      - "left: exyliadisplays:holo_page_next"
+      - "right: exyliadisplays:holo_page_previous"
+      - "shift_left: exyliadisplays:holo_page_add"
+      - "shift_right: exyliadisplays:holo_page_click"
+      - "drop: exyliadisplays:holo_page_delete"
+
+  back:
+    slot: 49
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Hologram</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliadisplays:holo_open_hub"
+
+  all-lines:
+    slot: 53
+    material: WRITABLE_BOOK
+    name: "{letters}Linjer {letters_black}▸ <gradient:{primary}:{secondary_light}>Rediger alle samtidig</gradient>"
+    lore:
+      - "{letters_black}Hologramhandling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Alle linjer i én boks, én per"
+      - " {letters}rad: raskeste måte å skrive et"
+      - " {letters}helt hologram på, med tagger."
+      - ""
+      - "{primary}{icon:click} Klikk for å åpne"
+    actions:
+      - "exyliadisplays:holo_all_lines"

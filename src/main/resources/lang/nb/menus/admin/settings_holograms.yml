@@ -1,0 +1,98 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Holograminnstillingene en admin justerer. Alt annet er i config.yml.
+
+title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Hologrammer"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: NAME_TAG
+    name: "<gradient:{primary}:{secondary_light}>Hologrammer</gradient>"
+    lore:
+      - "{letters_black}Holograminnstillinger"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvor nye hologrammer står og"
+      - " {letters}hvor langt unna de ses."
+
+  holograms-spawn-height:
+    slot: 12
+    material: LADDER
+    name: "{letters}Hologrammer {letters_black}▸ <gradient:{primary}:{secondary_light}>Spawnhøyde</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvor høyt over føttene et nytt"
+      - " {letters}hologram står, i blokker."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:map} {letters}Høyde{letters_black}: %holograms_holograms_spawn_height%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %holograms_holograms_spawn_height_default%"
+      - ""
+      - "%holograms_holograms_spawn_height_click%"
+    actions:
+      - "exyliadisplays:setting holograms holograms.spawn-height"
+
+  holograms-default-view-distance:
+    slot: 13
+    material: SPYGLASS
+    name: "{letters}Hologrammer {letters_black}▸ <gradient:{primary}:{secondary_light}>Synsavstand</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvor langt unna et nytt"
+      - " {letters}hologram ses, i blokker."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:compass} {letters}Avstand{letters_black}: %holograms_holograms_default_view_distance%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %holograms_holograms_default_view_distance_default%"
+      - ""
+      - "%holograms_holograms_default_view_distance_click%"
+    actions:
+      - "exyliadisplays:setting holograms holograms.default-view-distance"
+
+  holograms-near-radius:
+    slot: 14
+    material: COMPASS
+    name: "{letters}Hologrammer {letters_black}▸ <gradient:{primary}:{secondary_light}>Nærradius</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Radiusen {highlight}/holoadmin near"
+      - " {letters}{letters}bruker når ingen oppgis."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:compass} {letters}Radius{letters_black}: %holograms_holograms_near_radius%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %holograms_holograms_near_radius_default%"
+      - ""
+      - "%holograms_holograms_near_radius_click%"
+    actions:
+      - "exyliadisplays:setting holograms holograms.near-radius"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Innstillinger</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliadisplays:settings_hub"

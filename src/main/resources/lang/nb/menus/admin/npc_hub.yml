@@ -1,0 +1,313 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# En NPC: tilstanden, og et kort for hver del av den.
+
+title: "{primary}&lNPC {letters_black}» {highlight}%npc_name%"
+size: 36
+type: SIMPLE
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: "%npc_icon%"
+    name: "<gradient:{primary}:{secondary_light}>%npc_name%</gradient>"
+    lore:
+      - "{letters_black}NPC-status"
+      - ""
+      - "{primary}✦ Informasjon"
+      - "  {letters_black}· {info}{icon:sign} {letters}Navneskilt{letters_black}: %npc_preview%"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Tilstand{letters_black}: %status%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Ses nå av{letters_black}: {info}%npc_viewers% {letters}spillere"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}vis eller skjul"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}gi nytt navn"
+    actions:
+      - "left: exyliadisplays:npc_toggle"
+      - "right: exyliadisplays:npc_rename"
+
+  appearance:
+    slot: 11
+    material: PLAYER_HEAD
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Utseende</gradient>"
+    lore:
+      - "{letters_black}NPC-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Skin, positur, størrelse og kontur."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:tag} {letters}Skin{letters_black}: %skin%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Positur{letters_black}: {info}%pose%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Skala{letters_black}: {info}%scale%"
+      - "  {letters_black}· {info}{icon:glint} {letters}Glød{letters_black}: %glow%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}skin"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}positur, størrelse, sitting"
+    actions:
+      - "left: exyliadisplays:npc_appearance"
+      - "right: exyliadisplays:npc_appearance_body"
+
+  model:
+    slot: 12
+    material: ARMOR_STAND
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Modell</gradient>"
+    lore:
+      - "{letters_black}NPC-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Tegner den som monster, dyr,"
+      - " {letters}rekvisitt eller {highlight}Blockbench"
+      - " {letters}modell du lager, uten ressurspakke."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:tag} {letters}Tegnet som{letters_black}: %model%"
+      - ""
+      - "{primary}{icon:click} Klikk for å åpne"
+      - "{letters_black}Ferdige modeller og dine egne."
+    actions:
+      - "exyliadisplays:npc_open_models"
+
+  equipment:
+    slot: 13
+    material: DIAMOND_CHESTPLATE
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Utstyr</gradient>"
+    lore:
+      - "{letters_black}NPC-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Det den har på og holder, hentet"
+      - " {letters}fra gjenstanden i {highlight}din hånd{letters}."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:armor} {letters}Har på{letters_black}: %equipment%"
+      - ""
+      - "{primary}{icon:click} Klikk for å åpne"
+    actions:
+      - "exyliadisplays:npc_open_equipment"
+
+  label:
+    slot: 14
+    material: NAME_TAG
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Navneskilt</gradient>"
+    lore:
+      - "{letters_black}NPC-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Linjene over hodet, med"
+      - " {letters}alle {highlight}hologramtagger{letters}, eller et helt"
+      - " {letters}hologram som følger den."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:sign} {letters}Navneskilt{letters_black}: %label%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Mellomrom{letters_black}: {info}%npc_height% {letters}blokker"
+      - "  {letters_black}· {info}{icon:book} {letters}Hologram{letters_black}: %link%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}rediger navneskiltet"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}koble til et hologram"
+    actions:
+      - "left: exyliadisplays:npc_label"
+      - "right: exyliadisplays:npc_link"
+
+  animations:
+    slot: 15
+    material: FEATHER
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Animasjoner</gradient>"
+    lore:
+      - "{letters_black}NPC-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Gester den gjør: {highlight}wave{letters}, {highlight}nod{letters},"
+      - " {highlight}bow{letters}... eller et"
+      - " {highlight}opptrinn {letters}med hele kroppen, ved"
+      - " {letters}klikk, av seg selv eller for å"
+      - " {letters}hilse på en spiller."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Venstreklikk{letters_black}: %anim_left%"
+      - "  {letters_black}· {info}{icon:right_click} {letters}Høyreklikk{letters_black}: %anim_right%"
+      - "  {letters_black}· {info}{icon:note} {letters}Av seg selv{letters_black}: %anim_idle% {letters_black}· {info}%anim_idle_every%"
+      - "  {letters_black}· {info}{icon:note} {letters}Hilsen{letters_black}: %anim_greet% {letters_black}· {info}%anim_greet_range% {letters}blokker"
+      - "  {letters_black}· {info}{icon:check} {letters}Sitter{letters_black}: %sitting%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Opptrinn innen{letters_black}: {info}%anim_perform_range% {letters}blokker"
+      - "  {letters_black}· {info}{icon:note} {letters}Hvileløkke{letters_black}: %anim_idle_continuous%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Gruppe{letters_black}: %group%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Tilstand{letters_black}: %npc_motion%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}hva klikk spiller"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}hvile, hilsen og gruppe"
+      - "{primary}{icon:click} Shift-venstreklikk {letters_black}· {letters}velg et opptrinn"
+      - "{primary}{icon:right_click} Shift-høyreklikk {letters_black}· {letters}pause eller fortsett"
+    actions:
+      - "left: exyliadisplays:npc_animations"
+      - "right: exyliadisplays:npc_animations_auto"
+      - "shift_left: exyliadisplays:npc_open_performances"
+      - "shift_right: exyliadisplays:npc_pause_toggle"
+
+  interactions:
+    slot: 21
+    material: LEVER
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Interaksjoner</gradient>"
+    lore:
+      - "{letters_black}NPC-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hva et klikk gjør: send til"
+      - " {letters}en server, kjør kommandoer,"
+      - " {highlight}snakk {letters}i en boble, slå,"
+      - " {letters}{highlight}venstre {letters}og {highlight}høyre {letters}hver for seg."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Ved klikk{letters_black}: %actions%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Brukes av{letters_black}: %use_permission%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Nedkjøling{letters_black}: {info}%cooldown%s"
+      - "  {letters_black}· {info}{icon:check} {letters}Vender mot klikker{letters_black}: %face_clicker%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}hva et klikk gjør"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}hvem og hvor ofte"
+    actions:
+      - "left: exyliadisplays:npc_interactions"
+      - "right: exyliadisplays:npc_interactions_rules"
+
+  visibility:
+    slot: 22
+    material: ENDER_EYE
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Synlighet</gradient>"
+    lore:
+      - "{letters_black}NPC-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvor hodet vender, hvem som"
+      - " {letters}ser den, og hvor langt unna."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:eye} {letters}Ser{letters_black}: {info}%look%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Vendeavstand{letters_black}: {info}%look_range% {letters}blokker"
+      - "  {letters_black}· {info}{icon:key} {letters}Ses av{letters_black}: %permission%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Avstand{letters_black}: {info}%view_distance% {letters}blokker"
+      - ""
+      - "{primary}{icon:click} Klikk for å redigere"
+    actions:
+      - "exyliadisplays:npc_visibility"
+
+  location:
+    slot: 23
+    material: COMPASS
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Plassering</gradient>"
+    lore:
+      - "{letters_black}NPC-innstilling"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:map} {letters}Verden{letters_black}: {info}%world%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Posisjon{letters_black}: {info}%xyz%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Retning{letters_black}: {info}%yaw%° {letters_black}· {info}%pitch%°"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}posisjon og rotasjon"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}flytt · gå dit, snik-klikk"
+      - "{primary}{icon:click} Shift-venstreklikk {letters_black}· {letters}midtstill på blokken"
+      - "{primary}{icon:right_click} Shift-høyreklikk {letters_black}· {letters}vend mot meg"
+    actions:
+      - "left: exyliadisplays:npc_location"
+      - "right: exyliadisplays:npc_move_here"
+      - "shift_left: exyliadisplays:npc_centre"
+      - "shift_right: exyliadisplays:npc_face_me"
+
+  teleport:
+    slot: 27
+    material: ENDER_PEARL
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Teleporter</gradient>"
+    lore:
+      - "{letters_black}NPC-handling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Gå dit, vendt mot det."
+      - ""
+      - "{primary}{icon:click} Klikk for å teleportere"
+    actions:
+      - "exyliadisplays:npc_teleport"
+
+  clone:
+    slot: 28
+    material: PAPER
+    name: "{letters}NPC {letters_black}▸ <gradient:{success}:{success_light}>Dupliser</gradient>"
+    lore:
+      - "{letters_black}NPC-handling"
+      - ""
+      - "{success}✎ Informasjon"
+      - " {letters}En kopi med nytt navn,"
+      - " {letters}på samme sted."
+      - ""
+      - "{success}{icon:click} Klikk for å duplisere"
+    actions:
+      - "exyliadisplays:npc_clone"
+
+  adjust:
+    slot: 29
+    material: SPYGLASS
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Finjuster</gradient>"
+    lore:
+      - "{letters_black}NPC-handling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Flytt, vri og skaler det med"
+      - " {highlight}musehjulet {letters}mens du ser på det."
+      - ""
+      - "{primary}✦ Kontroller"
+      - "  {letters_black}· {letters}Rull{letters_black}: {info}endre verdien"
+      - "  {letters_black}· {letters}Snik + rull{letters_black}: {info}stegstørrelse"
+      - "  {letters_black}· {letters}F{letters_black}: {info}neste akse"
+      - "  {letters_black}· {letters}Snik + klikk{letters_black}: {info}fest"
+      - "  {letters_black}· {letters}Klikk{letters_black}: {info}lagre"
+      - ""
+      - "{primary}{icon:click} Klikk for å starte"
+    actions:
+      - "exyliadisplays:npc_adjust"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>NPC-er</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliadisplays:npc_open_list"
+
+  undo:
+    slot: 33
+    material: CLOCK
+    name: "{letters}NPC {letters_black}▸ <gradient:{primary}:{secondary_light}>Angre</gradient>"
+    lore:
+      - "{letters_black}NPC-handling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Angrer siste endring, gjort"
+      - " {letters}her, med kommando eller i filen."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Endringer å angre{letters_black}: {info}%npc_undo%"
+      - ""
+      - "{primary}{icon:click} Klikk for å angre"
+    actions:
+      - "exyliadisplays:npc_undo"
+
+  delete:
+    slot: 35
+    material: BARRIER
+    name: "{letters}NPC {letters_black}▸ <gradient:{error}:{error_light}>Slett</gradient>"
+    lore:
+      - "{letters_black}Faresone"
+      - ""
+      - "{error}✎ Informasjon"
+      - " {letters}Fjerner det for godt."
+      - ""
+      - "{error}{icon:click} Klikk for å slette"
+      - "{letters_black}Du blir bedt om å bekrefte."
+    actions:
+      - "exyliadisplays:npc_delete"

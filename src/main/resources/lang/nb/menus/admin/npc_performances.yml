@@ -1,0 +1,119 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Opptrinnene en NPC kan spille: ExyliaEmotes' solo-emotes og animasjonsfilene i
+# plugins/ExyliaDisplays/animations. En rad settes på en av dens utløsere, eller prøves på den.
+
+title: "{primary}&lOPPTRINN {letters_black}» {highlight}%npc_name% {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Ingen flere opptrinn"
+    lore:
+      - "{letters_black}Installer {highlight}ExyliaEmotes{letters_black}, eller legg animasjons-"
+      - "{letters_black}filer i {highlight}plugins/ExyliaDisplays/animations{letters_black}."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Første side"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Siste side →"
+
+pagination:
+  slots: '0-35'
+
+  item_template:
+    material: "%perf_icon%"
+    name: "{letters}Opptrinn {letters_black}▸ %perf_name%"
+    lore:
+      - "{letters_black}NPC-opptrinn"
+      - ""
+      - "{info}✦ Informasjon"
+      - "  {letters_black}· {info}{icon:tag} {letters}Type{letters_black}: %perf_kind%"
+      - "  {letters_black}· {info}{icon:quill} {letters}Skrevet{letters_black}: {info}%perf_value%"
+      - ""
+      - "{info}{icon:click} Venstreklikk {letters_black}· {letters}sett på en utløser"
+      - "{info}{icon:right_click} Høyreklikk {letters_black}· {letters}prøv det nå"
+    actions:
+      - "left: exyliadisplays:npc_perform_pick"
+      - "right: exyliadisplays:npc_perform_try"
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0='
+      name: "{letters}Side {letters_black}▸ <gradient:{error}:{error_light}>← Forrige</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Side{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'previous_page'
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0='
+      name: "{letters}Side {letters_black}▸ <gradient:{success}:{success_light}>Neste →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Side{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - 'next_page'
+
+items:
+  info:
+    slot: 45
+    material: BOOK
+    name: "<gradient:{primary}:{secondary_light}>Opptrinn</gradient>"
+    lore:
+      - "{letters_black}Oversikt"
+      - ""
+      - "{primary}✦ Informasjon"
+      - "  {letters_black}· {info}{icon:iron} {letters}Tilgjengelig{letters_black}: {info}%perf_count%"
+      - ""
+      - "{primary}✎ Tips"
+      - " {letters}Et opptrinn er en"
+      - " {letters}animasjon med hele kroppen."
+      - " {letters}Det vises for spillere innen"
+      - " {info}%anim_perform_range% {letters}blokker;"
+      - " {letters}en sittende NPC opptrer aldri."
+
+  playback:
+    slot: 46
+    material: JUKEBOX
+    name: "{letters}Opptrinn {letters_black}▸ <gradient:{primary}:{secondary_light}>Avspilling</gradient>"
+    lore:
+      - "{letters_black}NPC-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}På pause spiller den ingenting"
+      - " {letters}selv: ingen hvile-, hilse- eller"
+      - " {letters}klikkanimasjon. Klikk og"
+      - " {letters}handlingene virker fortsatt."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Tilstand{letters_black}: %npc_motion%"
+      - "  {letters_black}· {info}{icon:note} {letters}Spiller nå{letters_black}: %npc_performing%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}pause eller fortsett"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}stopp avspillingen"
+    actions:
+      - "left: exyliadisplays:npc_playback_toggle"
+      - "right: exyliadisplays:npc_stop"
+
+  back:
+    slot: 49
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>NPC</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliadisplays:npc_open_hub"

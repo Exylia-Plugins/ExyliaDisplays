@@ -1,0 +1,325 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Ett hologram: tilstanden, og et kort for hver del av det.
+
+title: "{primary}&lHOLOGRAM {letters_black}» {highlight}%holo_name%"
+size: 36
+type: SIMPLE
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: "%holo_toggle_icon%"
+    name: "<gradient:{primary}:{secondary_light}>%holo_name%</gradient>"
+    lore:
+      - "{letters_black}Hologrammets status"
+      - ""
+      - "{primary}✦ Informasjon"
+      - "  {letters_black}· {info}{icon:sign} {letters}Tekst{letters_black}: %holo_preview%"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Tilstand{letters_black}: %status%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Ses nå av{letters_black}: {info}%holo_viewers% {letters}spillere"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}vis eller skjul"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}gi nytt navn"
+    actions:
+      - "left: exyliadisplays:holo_toggle"
+      - "right: exyliadisplays:holo_rename"
+
+  lines:
+    slot: 11
+    material: WRITABLE_BOOK
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Linjer</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Tekst, gjenstander og blokker, hver med"
+      - " {highlight}størrelse{letters}, {highlight}bevegelse {letters}og {highlight}synlighet{letters}."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Linjer{letters_black}: {info}%lines%"
+      - ""
+      - "{primary}{icon:click} Klikk for å redigere"
+    actions:
+      - "exyliadisplays:holo_open_lines"
+
+  appearance:
+    slot: 12
+    material: GLOW_INK_SAC
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Utseende</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvordan hele hologrammet tegnes."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:compass} {letters}Retning{letters_black}: {info}%holo_billboard%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Skala{letters_black}: {info}%holo_scale%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Linjeavstand{letters_black}: {info}%holo_spacing%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Skygge{letters_black}: %holo_shadow%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}form og størrelse"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}farge og lys"
+    actions:
+      - "left: exyliadisplays:holo_appearance"
+      - "right: exyliadisplays:holo_appearance_light"
+
+  distance:
+    slot: 14
+    material: TARGET
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Størrelse etter avstand</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Vokser med hver tilskuers"
+      - " {letters}avstand, så det holder seg"
+      - " {highlight}lesbart {letters}på langt hold."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Vokser{letters_black}: %holo_distance%"
+      - ""
+      - "{primary}{icon:click} Klikk for å redigere"
+    actions:
+      - "exyliadisplays:holo_distance_scale"
+
+  visibility:
+    slot: 15
+    material: ENDER_EYE
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Synlighet</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvem som ser det, hvor langt unna"
+      - " {letters}og hvor ofte det oppdateres."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:key} {letters}Ses av{letters_black}: %permission%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Avstand{letters_black}: {info}%view_distance%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Per spiller{letters_black}: %per_player%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Oppdatering{letters_black}: {info}%holo_interval% {letters}ticks"
+      - "  {letters_black}· {info}{icon:eye} {letters}Spillere{letters_black}: %visibility%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}rediger"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}alle eller bare utvalgte spillere"
+    actions:
+      - "left: exyliadisplays:holo_visibility"
+      - "right: exyliadisplays:holo_visibility_mode"
+
+  click:
+    slot: 20
+    material: LEVER
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Klikkhandlinger</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hva et klikk gjør, hvordan {highlight}knappe-"
+      - " {highlight}panelet {letters}ser ut, og {highlight}knappene"
+      - " {letters}enkeltlinjer kjører med {highlight}<button:name>{letters}."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Ved klikk{letters_black}: %click%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Stil{letters_black}: %holo_click_style%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Knapper{letters_black}: %holo_buttons%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Vokser til{letters_black}: {info}%holo_hover%x"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}handlinger"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}stil og lyd"
+      - "{primary}{icon:click} Shift-klikk {letters_black}· {letters}knapper"
+    actions:
+      - "left: exyliadisplays:holo_click"
+      - "right: exyliadisplays:holo_click_look"
+      - "shift_left: exyliadisplays:holo_buttons"
+      - "shift_right: exyliadisplays:holo_buttons"
+
+  location:
+    slot: 21
+    material: COMPASS
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Plassering</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:map} {letters}Verden{letters_black}: {info}%world%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Posisjon{letters_black}: {info}%xyz%"
+      - "  {letters_black}· {info}{icon:compass} {letters}Retning{letters_black}: {info}%facing%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}posisjon og rotasjon"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}flytt · gå dit, snik-klikk"
+      - "{primary}{icon:click} Shift-venstreklikk {letters_black}· {letters}midtstill på blokken"
+      - "{primary}{icon:right_click} Shift-høyreklikk {letters_black}· {letters}vend mot meg"
+    actions:
+      - "left: exyliadisplays:holo_location"
+      - "right: exyliadisplays:holo_move_here"
+      - "shift_left: exyliadisplays:holo_centre"
+      - "shift_right: exyliadisplays:holo_face"
+
+  attach:
+    slot: 23
+    material: LEAD
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Festet til</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Rir på en {highlight}spiller {letters}eller {highlight}mob{letters}, og"
+      - " {letters}følger med overalt."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:tag} {letters}Rir på{letters_black}: %attached%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Høyde{letters_black}: {info}%attach_offset%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}velg hva det rir på"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}tilbake til plasseringen"
+    actions:
+      - "left: exyliadisplays:holo_attach"
+      - "right: exyliadisplays:holo_detach"
+
+  leaderboard:
+    slot: 24
+    material: GOLDEN_HELMET
+    glow: "%holo_board_glow%"
+    name: "{letters}Hologram {letters_black}▸ <gradient:{highlight}:{warning_light}>Toppliste</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{highlight}✎ Informasjon"
+      - " {letters}Gjør det til en {highlight}toppliste {letters}som"
+      - " {letters}fører egne verdier: drap,"
+      - " {letters}spilletid, penger og mer."
+      - ""
+      - "{highlight}✦ Status"
+      - "  {letters_black}· {highlight}{icon:star} {letters}Rangering{letters_black}: %holo_board%"
+      - "  {letters_black}· {highlight}{icon:book} {letters}Plasser{letters_black}: {highlight}%holo_board_rows%"
+      - ""
+      - "{highlight}{icon:click} Venstreklikk {letters_black}· {letters}verdier, perioder og rader"
+      - "{letters_black}Hver verdi og periode er en side."
+      - "{highlight}{icon:right_click} Høyreklikk {letters_black}· {letters}slå på eller av"
+      - "{letters_black}Egne linjer tas vare på til senere."
+    actions:
+      - "left: exyliadisplays:holo_leaderboard"
+      - "right: exyliadisplays:holo_leaderboard_toggle"
+
+  teleport:
+    slot: 27
+    material: ENDER_PEARL
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Teleporter</gradient>"
+    lore:
+      - "{letters_black}Hologramhandling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Gå dit, vendt mot det."
+      - ""
+      - "{primary}{icon:click} Klikk for å teleportere"
+    actions:
+      - "exyliadisplays:holo_teleport"
+
+  clone:
+    slot: 28
+    material: PAPER
+    name: "{letters}Hologram {letters_black}▸ <gradient:{success}:{success_light}>Dupliser</gradient>"
+    lore:
+      - "{letters_black}Hologramhandling"
+      - ""
+      - "{success}✎ Informasjon"
+      - " {letters}En kopi med nytt navn,"
+      - " {letters}på samme sted."
+      - ""
+      - "{success}{icon:click} Klikk for å duplisere"
+    actions:
+      - "exyliadisplays:holo_clone"
+
+  adjust:
+    slot: 29
+    material: SPYGLASS
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Finjuster</gradient>"
+    lore:
+      - "{letters_black}Hologramhandling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Flytt, vri og skaler det med"
+      - " {highlight}musehjulet {letters}mens du ser på det."
+      - ""
+      - "{primary}✦ Kontroller"
+      - "  {letters_black}· {letters}Rull{letters_black}: {info}endre verdien"
+      - "  {letters_black}· {letters}Snik + rull{letters_black}: {info}stegstørrelse"
+      - "  {letters_black}· {letters}F{letters_black}: {info}neste akse"
+      - "  {letters_black}· {letters}Snik + klikk{letters_black}: {info}fest"
+      - "  {letters_black}· {letters}Klikk{letters_black}: {info}lagre"
+      - ""
+      - "{primary}{icon:click} Klikk for å starte"
+    actions:
+      - "exyliadisplays:holo_adjust"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Hologrammer</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliadisplays:holo_open_list"
+
+  templates:
+    slot: 32
+    material: PAINTING
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Maler</gradient>"
+    lore:
+      - "{letters_black}Holograminnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Ta vare på stilen for gjenbruk,"
+      - " {letters}eller bruk en lagret mal."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Lagrede maler{letters_black}: {info}%holo_templates%"
+      - ""
+      - "{primary}{icon:click} Venstreklikk {letters_black}· {letters}lagre denne stilen"
+      - "{primary}{icon:right_click} Høyreklikk {letters_black}· {letters}bruk en mal"
+    actions:
+      - "left: exyliadisplays:holo_template_save"
+      - "right: exyliadisplays:holo_template_apply"
+
+  undo:
+    slot: 33
+    material: CLOCK
+    name: "{letters}Hologram {letters_black}▸ <gradient:{primary}:{secondary_light}>Angre</gradient>"
+    lore:
+      - "{letters_black}Hologramhandling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Angrer siste endring, gjort"
+      - " {letters}her, med kommando eller i filen."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Endringer å angre{letters_black}: {info}%holo_undo%"
+      - ""
+      - "{primary}{icon:click} Klikk for å angre"
+    actions:
+      - "exyliadisplays:holo_undo"
+
+  delete:
+    slot: 35
+    material: BARRIER
+    name: "{letters}Hologram {letters_black}▸ <gradient:{error}:{error_light}>Slett</gradient>"
+    lore:
+      - "{letters_black}Faresone"
+      - ""
+      - "{error}✎ Informasjon"
+      - " {letters}Fjerner det for godt."
+      - ""
+      - "{error}{icon:click} Klikk for å slette"
+      - "{letters_black}Du blir bedt om å bekrefte."
+    actions:
+      - "exyliadisplays:holo_delete"
